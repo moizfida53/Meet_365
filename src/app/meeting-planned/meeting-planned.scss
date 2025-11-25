@@ -1,0 +1,643 @@
+// Variables
+$primary-color: #28282b;
+$secondary-color: #f7f7f8;
+$success-color: #d9f7be;
+$warning-color: #fff1b8;
+$danger-color: #ffccc7;
+$border-color: #dadadd;
+$text-primary: rgba(0, 0, 0, 0.88);
+$text-secondary: rgba(0, 0, 0, 0.65);
+$text-muted: rgba(0, 0, 0, 0.45);
+$cancel-red: #ad2102;
+
+// Mixins
+@mixin transition($properties...) {
+  transition: $properties;
+}
+
+@mixin box-shadow($shadow) {
+  box-shadow: $shadow;
+}
+thead{
+  background-color: #F7F7F8 !important;
+}
+@mixin hover-lift {
+  @include transition(transform 0.2s ease, box-shadow 0.2s ease);
+  
+  &:hover {
+    transform: translateY(-2px);
+    @include box-shadow(0 8px 24px rgba(0, 0, 0, 0.12));
+  }
+}
+
+@mixin card-base {
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  @include transition(all 0.3s ease);
+}
+
+@mixin status-badge($bg-color, $text-color: $text-primary) {
+  background-color: $bg-color;
+  color: $text-color;
+  padding: 6px 20px;
+  border-radius: 17px;
+  font-size: 14px;
+  display: inline-block;
+  font-weight: 400;
+}
+.container-xxxl{
+  max-width: 80%;
+  margin: auto;
+}
+// Base styles
+.meeting-detail-wrapper {
+  font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: $text-primary;
+  
+  // Breadcrumb
+  .breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+    
+    .breadcrumb-item {
+      a {
+        color: $text-primary;
+        text-decoration: underline;
+        cursor: pointer;
+        @include transition(color 0.2s ease);
+        
+        &:hover {
+          color: $primary-color;
+        }
+      }
+      
+      &.active {
+        color: $text-muted;
+        
+        i {
+          font-size: 12px;
+          margin-right: 0.25rem;
+        }
+      }
+      
+      + .breadcrumb-item::before {
+        display: none;
+      }
+    }
+  }
+  
+  // Section Headers
+  .section-header {
+    h5 {
+      font-size: 16px;
+      margin-bottom: 0.5rem;
+    }
+    
+    p {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  }
+  
+  // Info Cards
+  .info-card {
+    @include card-base;
+    @include transition(all 0.3s ease);
+    animation: fadeInUp 0.4s ease-out;
+    animation-fill-mode: backwards;
+    
+    @for $i from 1 through 5 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{$i * 0.1}s;
+      }
+    }
+    
+    &:hover {
+      transform: translateY(-4px);
+      @include box-shadow(0 8px 24px rgba(0, 0, 0, 0.1));
+    }
+    
+    .icon-wrapper {
+      display: flex;
+      align-items: center;
+    }
+    
+    .icon-box {
+      width: 32px;
+      height: 32px;
+      border: 1px solid $border-color;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      @include transition(all 0.2s ease);
+      
+      i {
+        font-size: 16px;
+        color: $text-primary;
+      }
+      
+      &.icon-box-white {
+        border-color: white;
+        
+        i {
+          color: white;
+        }
+      }
+    }
+    
+    .info-content {
+      p {
+        margin: 0;
+        
+        &.text-muted {
+          font-size: 14px;
+          line-height: 1.5;
+        }
+        
+        &.fw-medium {
+          font-size: 14px;
+          line-height: 1.5;
+          font-weight: 500;
+        }
+      }
+    }
+    
+    // Dark variant
+    &.info-card-dark {
+      background-color: $primary-color !important;
+      border-color: $primary-color;
+      
+      &:hover {
+        background-color: lighten($primary-color, 5%) !important;
+      }
+      
+      a {
+        font-size: 14px;
+        @include transition(opacity 0.2s ease);
+        
+        &:hover {
+          opacity: 0.8;
+        }
+      }
+    }
+  }
+  
+  // Participants Section
+  .card {
+    border: 1px solid $border-color !important;
+    @include transition(box-shadow 0.3s ease);
+    
+    &:hover {
+      @include box-shadow(0 8px 24px rgba(0, 0, 0, 0.08));
+    }
+  }
+  
+  // Participants Table
+  .participants-table {
+    thead {
+      th {
+        border-bottom: 2px solid $border-color;
+        padding: 20px 16px;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        color: $text-primary;
+      }
+    }
+    
+    tbody {
+      tr {
+        border-bottom: 1px solid $border-color;
+        @include transition(background-color 0.2s ease);
+        
+        &:hover {
+          background-color: rgba($secondary-color, 0.5);
+        }
+        
+        &:last-child {
+          border-bottom: none;
+        }
+        
+        td {
+          padding: 20px 16px;
+          vertical-align: middle;
+          font-size: 14px;
+          
+          .text-truncate {
+            max-width: 180px;
+          }
+        }
+      }
+    }
+  }
+  
+  // Avatar Circle
+  .avatar-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $primary-color, lighten($primary-color, 20%));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    flex-shrink: 0;
+    text-transform: uppercase;
+  }
+  
+  // Status Badges
+  .status-badge {
+    @include status-badge($secondary-color);
+    @include transition(all 0.2s ease);
+    white-space: nowrap;
+    
+    &.status-rsvped {
+      @include status-badge($success-color, $text-primary);
+      
+    }
+    
+    &.status-pending {
+      @include status-badge($warning-color, $text-primary);
+    }
+    
+    &.status-declined {
+      @include status-badge($danger-color, $text-primary);
+      
+    }
+  }
+  
+  // Action Buttons
+  .btn-link {
+    color: $text-primary;
+    text-decoration: underline;
+    @include transition(all 0.2s ease);
+    
+    &:hover {
+      color: $primary-color;
+      transform: translateX(4px);
+    }
+    
+    i {
+      @include transition(transform 0.2s ease);
+    }
+    
+    &:hover i {
+      transform: translateX(4px);
+    }
+  }
+  
+  // Participant Cards (Mobile)
+  .participant-card {
+    @include transition(all 0.3s ease);
+    animation: fadeInUp 0.4s ease-out;
+    
+    &:hover {
+      background-color: rgba($secondary-color, 0.5);
+      @include box-shadow(0 4px 12px rgba(0, 0, 0, 0.08));
+    }
+    
+    .participant-info {
+      small {
+        display: block;
+      }
+    }
+    
+    .participant-actions {
+      .btn {
+        font-size: 14px;
+      }
+    }
+  }
+  
+  // Buttons
+  .btn {
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    @include transition(all 0.2s ease);
+    
+    &-dark {
+      background-color: $primary-color;
+      border-color: $primary-color;
+      
+      &:hover {
+        background-color: lighten($primary-color, 10%);
+        border-color: lighten($primary-color, 10%);
+        transform: translateY(-1px);
+      }
+    }
+    
+    &-outline-danger {
+      border: 1px solid $cancel-red;
+      color: $cancel-red;
+      
+      &:hover {
+        background-color: $cancel-red;
+        border-color: $cancel-red;
+        color: white;
+      }
+    }
+    
+    &-outline-primary {
+      border: 1px solid $primary-color;
+      color: $primary-color;
+      
+      &:hover {
+        background-color: $primary-color;
+        border-color: $primary-color;
+        color: white;
+      }
+    }
+    
+    &-lg {
+      padding: 12px 24px;
+    }
+  }
+  
+  // Statistics Badges
+  .badge {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    @include transition(transform 0.2s ease);
+    
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+  
+  // Responsive adjustments
+  @media (max-width: 1399.98px) {
+    .info-card {
+      .icon-box {
+        width: 28px;
+        height: 28px;
+        
+        i {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+  
+  @media (max-width: 991.98px) {
+    .container-fluid {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    
+    .card-body {
+      padding: 2rem !important;
+    }
+    
+    .info-card {
+      margin-bottom: 1rem;
+    }
+  }
+  
+  @media (max-width: 767.98px) {
+    h2 {
+      font-size: 1.5rem;
+    }
+    
+    h5 {
+      font-size: 1.25rem;
+    }
+    
+    .info-card {
+      padding: 1rem !important;
+    }
+    
+    .participant-card {
+      .avatar-circle {
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+      }
+    }
+    
+    .btn-lg {
+      padding: 10px 20px;
+      font-size: 14px;
+    }
+  }
+  
+  @media (max-width: 575.98px) {
+    .card-body {
+      padding: 1.5rem !important;
+    }
+    
+    .section-header {
+      h5 {
+        font-size: 14px;
+      }
+      
+      p {
+        font-size: 12px;
+      }
+    }
+  }
+  
+  // Animations
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideInFromRight {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  // Pulse animation for pending status
+  .status-pending {
+    animation: pulse 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+  
+  // Utility classes
+  .shadow-sm {
+    @include box-shadow(0 2px 8px rgba(0, 0, 0, 0.08) !important);
+  }
+  
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  
+  // Print styles
+  @media print {
+    .btn,
+    .action-content,
+    .breadcrumb {
+      display: none !important;
+    }
+    
+    .card {
+      border: 1px solid #000 !important;
+      @include box-shadow(none !important);
+      page-break-inside: avoid;
+    }
+    
+    .participant-row,
+    .info-card {
+      page-break-inside: avoid;
+    }
+    
+    .info-card {
+      border: 1px solid #000 !important;
+    }
+  }
+  
+  // Accessibility
+  .btn:focus,
+  a:focus {
+    outline: 2px solid $primary-color;
+    outline-offset: 2px;
+  }
+  
+  // Loading state
+  .loading {
+    pointer-events: none;
+    opacity: 0.6;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 24px;
+      height: 24px;
+      margin: -12px 0 0 -12px;
+      border: 3px solid $primary-color;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+  }
+  
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  // Hover effects for info cards
+  .info-card {
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+      );
+      @include transition(left 0.5s ease);
+    }
+    
+    &:hover::before {
+      left: 100%;
+    }
+  }
+  
+  // Table row animation
+  .participant-row {
+    animation: slideInFromRight 0.4s ease-out;
+    animation-fill-mode: backwards;
+    
+    @for $i from 1 through 10 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{$i * 0.05}s;
+      }
+    }
+  }
+}
+
+// Bootstrap overrides
+.table-hover tbody tr:hover {
+  background-color: rgba($secondary-color, 0.5) !important;
+}
+.table{
+  border-radius: 4px;
+      --bs-table-bg: none;
+}
+.badge {
+  &.bg-success {
+    background-color: darken($success-color, 20%) !important;
+  }
+  
+  &.bg-warning {
+    background-color: darken($warning-color, 30%) !important;
+  }
+  
+  &.bg-danger {
+    background-color: darken($danger-color, 20%) !important;
+  }
+}
+
+// Custom scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $secondary-color;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $border-color;
+  border-radius: 4px;
+  
+  &:hover {
+    background: darken($border-color, 10%);
+  }
+}
+
+// Smooth scrolling
+html {
+  scroll-behavior: smooth;
+}

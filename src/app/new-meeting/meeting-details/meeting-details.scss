@@ -1,0 +1,348 @@
+// Variables
+$primary-color: #28282b;
+$secondary-color: #f7f7f8;
+$accent-color: #d9f7be;
+$border-color: #dadadd;
+$text-primary: rgba(0, 0, 0, 0.88);
+$text-secondary: rgba(0, 0, 0, 0.65);
+$text-muted: rgba(0, 0, 0, 0.45);
+
+// Mixins
+@mixin transition($properties...) {
+  transition: $properties;
+}
+
+@mixin box-shadow($shadow) {
+  box-shadow: $shadow;
+}
+
+@mixin hover-lift {
+  @include transition(transform 0.2s ease, box-shadow 0.2s ease);
+  
+  &:hover {
+    transform: translateY(-2px);
+    @include box-shadow(0 6px 20px rgba(0, 0, 0, 0.12));
+  }
+}
+.scroll-content{
+    height: 27rem;
+  overflow: scroll;
+}
+/* Hide default date & time picker icons */
+.no-native-icon::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.no-native-icon {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Make entire input-group clickable */
+.input-clickable {
+  cursor: pointer;
+}
+.border-left{
+      border-left: 1px solid #e0e0e2 !important;
+      border-radius: 8px !important;
+}
+.input-clickable input {
+  pointer-events: none; /* prevents double click issues */
+}
+.border-radius-sm{
+  border-top-right-radius: 8px !important;
+    border-bottom-right-radius: 8px !important;
+}
+.input-clickable span {
+  pointer-events: none;
+}
+
+// Base styles
+.meeting-details-wrapper {
+  font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: $text-primary;
+
+  // Header Navigation
+  .header-bar {
+    background-color: $secondary-color !important;
+    @include box-shadow(0 2px 8px rgba(0, 0, 0, 0.05));
+    
+    @media (max-width: 991.98px) {
+      .row > div {
+        text-align: center;
+        
+        &:last-child {
+          justify-content: center !important;
+        }
+      }
+    }
+  }
+
+  .logo-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    
+    svg {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+    }
+  }
+
+  .nav-tab {
+    @include transition(color 0.2s ease);
+    font-size: 14px;
+    
+    &:hover {
+      color: $primary-color !important;
+      text-decoration: none;
+    }
+    
+    i {
+      font-size: 20px;
+    }
+  }
+
+  .user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid $border-color;
+    @include transition(border-color 0.2s ease);
+    
+    &:hover {
+      border-color: $primary-color;
+    }
+  }
+
+  // Form Styles
+  .card {
+    border: 1px solid $border-color !important;
+    @include transition(box-shadow 0.3s ease);
+    
+    &:hover {
+      @include box-shadow(0 8px 24px rgba(0, 0, 0, 0.08));
+    }
+  }
+
+  .form-label {
+    font-size: 12px;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+  }
+
+  .form-control,
+  .form-select {
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    font-size: 14px;
+    padding: 12px 16px;
+    @include transition(all 0.2s ease);
+    
+    &:focus {
+      border-color: $primary-color;
+      @include box-shadow(0 0 0 0.2rem rgba(40, 40, 43, 0.1));
+    }
+    
+    &::placeholder {
+      color: $text-muted;
+    }
+  }
+
+  .input-group-text {
+    background-color: white;
+    border: 1px solid $border-color;
+    border-left: none;
+    
+    i {
+      color: $text-secondary;
+    }
+  }
+
+  // Feature Cards
+  .feature-card {
+    background-color: $secondary-color;
+    border: 2px solid transparent;
+    @include transition(all 0.3s ease);
+    min-height: 100px;
+    @include hover-lift;
+    
+    &.active {
+      background-color: $accent-color;
+      border-color: darken($accent-color, 10%);
+    }
+    
+    i {
+      color: $text-primary;
+    }
+    
+    p {
+      font-size: 14px;
+      color: $text-primary;
+    }
+  }
+
+  .form-check-input {
+    width: 42px;
+    height: 24px;
+    cursor: pointer;
+    border: none;
+    background-color: lighten($border-color, 5%);
+    
+    &:checked {
+      background-color: $primary-color;
+      border-color: $primary-color;
+    }
+    
+    &:focus {
+      @include box-shadow(none);
+      border-color: transparent;
+    }
+  }
+
+  // Buttons
+  .btn {
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    @include transition(all 0.2s ease);
+    
+    &-dark {
+      background-color: $primary-color;
+      border-color: $primary-color;
+      
+      &:hover {
+        background-color: lighten($primary-color, 10%);
+        border-color: lighten($primary-color, 10%);
+        transform: translateY(-1px);
+      }
+    }
+    
+    &-outline-dark {
+      border: 1px solid $text-primary;
+      color: $text-primary;
+      
+      &:hover {
+        background-color: $primary-color;
+        border-color: $primary-color;
+        color: white;
+      }
+    }
+    
+    &-lg {
+      padding: 12px 24px;
+    }
+  }
+
+  // Responsive adjustments
+  @media (max-width: 991.98px) {
+    .container-fluid {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    
+    .card-body {
+      padding: 2rem !important;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    h2 {
+      font-size: 1.5rem;
+    }
+    
+    h4 {
+      font-size: 1.25rem;
+    }
+    
+    .form-control,
+    .form-select {
+      font-size: 16px; // Prevents zoom on iOS
+    }
+    
+    .feature-card {
+      min-height: auto;
+      
+      p {
+        font-size: 13px;
+      }
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .card-body {
+      padding: 1.5rem !important;
+    }
+    
+    .btn-lg {
+      padding: 10px 20px;
+      font-size: 14px;
+    }
+  }
+
+  // Animations
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .card {
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  // Utility classes
+  .shadow-sm {
+    @include box-shadow(0 2px 8px rgba(0, 0, 0, 0.08) !important);
+  }
+
+  // Dark mode support (optional)
+  @media (prefers-color-scheme: dark) {
+    // Add dark mode styles if needed
+  }
+
+  // Print styles
+  @media print {
+    .header-bar,
+    .user-menu,
+    .btn {
+      display: none !important;
+    }
+    
+    .card {
+      border: 1px solid #000 !important;
+      @include box-shadow(none !important);
+    }
+  }
+}
+
+// Bootstrap customization
+.form-check-input:checked {
+  background-color: $primary-color;
+  border-color: $primary-color;
+}
+
+// Custom scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $secondary-color;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $border-color;
+  border-radius: 4px;
+  
+  &:hover {
+    background: darken($border-color, 10%);
+  }
+}

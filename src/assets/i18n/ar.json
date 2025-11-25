@@ -1,0 +1,156 @@
+{
+  "NAV": {
+    "HOME": "الرئيسية",
+    "SETTINGS": "الإعدادات",
+    "SCHEDULE": "الجدول",
+    "ALL_MEETINGS": "جميع الاجتماعات",
+    "NEW_MEETING": "اجتماع جديد",
+    "MEET_365": "إجتماع 365",
+    "SMART_MEETING_MANAGEMENT": "إدارة الاجتماع الذكية"
+  },
+  "DASHBOARD": {
+    "SAMPLE_TITLE": "مناقشة التفويضات الداخلية مع الرئيس التنفيذي",
+    "MEETING_TITLE": "مناقشة التفويضات الداخلية مع الرئيس التنفيذي",
+    "OCTOBER_2025_MEETINGS": "اجتماعات أكتوبر 2025",
+    "WEEK_RANGE": "من 26 إلى 01",
+
+    "LOCATION": {
+      "ZOOM_LINK": "رابط زوم",
+      "ROOM_5A": "الغرفة 5A"
+    },
+
+    "DAYS": {
+      "SUN": "الأحد",
+      "MON": "الاثنين",
+      "TUE": "الثلاثاء",
+      "WED": "الأربعاء",
+      "THU": "الخميس",
+      "FRI": "الجمعة",
+      "SAT": "السبت"
+    },
+    "WEEK": "الأسبوع",
+
+    "TYPE": {
+      "ONLINE": "عبر الإنترنت",
+      "OFFLINE": "حضوري",
+      "ALL_MEETINGS": "جميع الاجتماعات"
+    },
+
+    "TEXT": {
+      "TIME": "الوقت",
+      "LOCATION": "المكان",
+      "NO_MEETINGS": "لا توجد اجتماعات",
+      "SEARCH_PLACEHOLDER": "بحث عن الاجتماعات..."
+    }
+  },
+  "BUTTON": {
+    "GO": "اذهب",
+    "NEXT": "التالي",
+    "BACK": "رجوع",
+    "SAVE_AS_DRAFT": "حفظ كمسودة",
+    "ADD_AGENDA_ITEM": "إضافة بند اجتماع",
+    "ADD_PARTICIPANT": "إضافة مشارك",
+    "CREATE_MEETING": "إنشاء الاجتماع وإرسال الدعوات",
+    "CREATE_MEETING-SM": "إنشاء اجتماع",
+    "BROWSE": "تصفح",
+    "CANCEL_MEETING": "إلغاء الاجتماع",
+    "POSTPONE_MEETING": "تأجيل الاجتماع"
+  },
+  "MEETING_FORM": {
+    "STEPS": {
+      "MEETING_DETAILS": "تفاصيل الاجتماع",
+      "AGENDA_ITEMS": "بنود جدول الأعمال",
+      "INVITATION_MESSAGE": "رسالة الدعوة"
+    },
+    "TITLE": "تفاصيل الاجتماع",
+    "INFO": "حدد نوع الاجتماع، التاريخ والمعلومات العامة.",
+    "TOPIC_LABEL": "موضوع الاجتماع",
+    "TOPIC_PLACEHOLDER": "أدخل موضوع الاجتماع...",
+    "DATE_LABEL": "تاريخ الاجتماع",
+    "START_TIME": "وقت البدء",
+    "END_TIME": "وقت الانتهاء",
+    "LEVEL": "مستوى الاجتماع",
+    "PRIVATE": "خاص",
+    "TYPE": "نوع الاجتماع",
+    "FACE_TO_FACE": "وجهًا لوجه",
+    "BUILDING": "المبنى",
+    "CHOOSE_LOCATION": "اختر مكان الاجتماع",
+    "ROOM": "غرفة الاجتماع",
+    "CHOOSE_ROOM": "اختر الغرفة",
+    "COFFEE_TEA": "قهوة وشاي",
+    "RECEPTIONIST": "موظف الاستقبال",
+    "VALET": "خدمة صف السيارات",
+    "NOTIFY_IT": "إشعار قسم تقنية المعلومات"
+  },
+
+  "AGENDA": {
+    "TITLE": "بنود الاجتماع",
+    "SUBTITLE": "تحديد ما سيتم مناقشته خلال هذا الاجتماع.",
+
+    "ITEM_LABEL": "البند",
+
+    "AGENDA_TITLE_LABEL": "عنوان بند الاجتماع",
+    "AGENDA_TITLE_PLACEHOLDER": "أدخل العنوان...",
+
+    "AGENDA_DESCRIPTION_LABEL": "وصف بند الاجتماع",
+    "AGENDA_DESCRIPTION_PLACEHOLDER": "أدخل الوصف...",
+
+    "DURATION_LABEL": "المدة التقديرية",
+    "DURATION_MINUTES": "دقيقة",
+
+    "PRESENTER_LABEL": "المُقدِّم",
+    "PRESENTER_PLACEHOLDER": "أدخل اسم المُقدِّم..."
+  },
+
+  "INVITATION_MESSAGE": {
+    "TITLE": "رسالة الدعوة",
+    "DESCRIPTION": "أخبر المشاركين في الاجتماع المزيد عن هذا الاجتماع",
+    "FIELDS": {
+      "MESSAGE": "الرسالة",
+      "MESSAGE_PLACEHOLDER": "تفاصيل الاجتماع...",
+      "ATTACHMENT": "مرفق (اختياري)",
+      "NO_FILE": "لم يتم اختيار ملف",
+      "INVITE_PARTICIPANTS": "دعوة المشاركين",
+      "INVITE_DESCRIPTION": "حدد المشاركين في الاجتماع وأرسل لهم دعوة للاجتماع",
+      "PARTICIPANT": "المشارك",
+      "PARTICIPANT_NAME": "اسم المشارك",
+      "PARTICIPANT_VALUE": "@إسلام ماهر",
+      "PARTICIPANT_PLACEHOLDER": "أدخل الاسم...",
+      "INVITATION_METHOD": "طريقة الدعوة",
+      "EMAIL": "البريد الإلكتروني",
+      "EMAIL_ADDRESS": "عنوان البريد الإلكتروني",
+      "EMAIL_PLACEHOLDER": "أدخل عنوان البريد الإلكتروني...",
+      "MOBILE_NUMBER": "رقم الهاتف",
+      "MOBILE_PLACEHOLDER": "أدخل رقم الهاتف...",
+      "WHATSAPP_NUMBER": "رقم واتساب",
+      "WHATSAPP_PLACEHOLDER": "أدخل رقم واتساب...",
+      "CONTACT": "جهة الاتصال",
+      "CONTACT_PLACEHOLDER": "أدخل جهة الاتصال..."
+    }
+  },
+  "MEETING_PLANNED": {
+    "ALL_MEETINGS": "جميع الاجتماعات",
+    "MEETING_DETAILS": "تفاصيل الاجتماع",
+    "MEETING_TITLE": "مناقشة الوفود الداخلية مع الرئيس التنفيذي",
+    "MEETING_INFO": "التاريخ، الحالة والنوع.",
+    "MEETING_DATE": "تاريخ الاجتماع",
+    "MEETING_TIME": "وقت الاجتماع",
+    "MEETING_TYPE_FACE_TO_FACE": "اجتماع وجهاً لوجه",
+    "MEETING_ROOM": "الغرفة 5أ",
+    "MEETING_CODE": "رمز الاجتماع",
+    "MEETING_DASHBOARD": "لوحة الاجتماع",
+    "STATUS": "الحالة",
+    "PLANNED": "مخطط",
+    "PARTICIPANTS_LIST": "قائمة المشاركين",
+    "PARTICIPANTS_INFO": "عرض وإدارة المشاركين المدعوين",
+    "RSVPED": "تم الرد",
+    "PENDING": "قيد الانتظار",
+    "DECLINED": "مرفوض",
+    "TABLE": {
+      "NAME": "الاسم",
+      "STATUS": "الحالة",
+      "CONTACT_DETAILS": "تفاصيل الاتصال",
+      "ACTIONS": "الإجراءات"
+    }
+  }
+}

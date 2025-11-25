@@ -1,0 +1,260 @@
+<div class="meeting-details-wrapper">
+  <!-- Main Content -->
+  <div class="container mt-4 mt-lg-5">
+    <!-- Form Card -->
+    <div class="row justify-content-center">
+      <div class="col-12 col-xl-10">
+        <div class="card border rounded-3 shadow-sm mb-4">
+          <div class="card-body p-4 p-lg-5">
+            <!-- Section Header -->
+            <div class="mb-4">
+              <h4 class="fw-bold mb-2">{{ 'MEETING_FORM.TITLE' | translate }}</h4>
+              <p class="text-muted mb-0">{{ 'MEETING_FORM.INFO' | translate }}</p>
+            </div>
+
+            <hr class="my-4" />
+
+            <!-- Form Fields -->
+            <div class="form-content">
+              <div class="row g-4">
+                <!-- Meeting Topic -->
+                <div class="col-12 col-lg-6">
+                  <label class="form-label fw-bold text-uppercase small">{{
+                    'MEETING_FORM.TOPIC_LABEL' | translate
+                  }}</label>
+                  <input
+                    type="text"
+                    class="form-control form-control-lg"
+                    placeholder="{{ 'MEETING_FORM.TOPIC_PLACEHOLDER' | translate }}"
+                    [(ngModel)]="meetingTopic"
+                  />
+                </div>
+
+                <!-- Meeting Date -->
+                <div class="col-12 col-lg-6 ">
+                  <label class="form-label fw-bold text-uppercase small">
+                    {{ 'MEETING_FORM.DATE_LABEL' | translate }}
+                  </label>
+
+                  <div class="input-group input-clickable  border-left" (click)="openPicker(dateInput)">
+                    <input
+                      #dateInput
+                      type="date"
+                      class="form-control form-control-lg no-native-icon border-radius-sm"
+                      [(ngModel)]="meetingDate"
+                    />
+                    <span class="input-group-text">
+                      <i class="bi bi-calendar3"></i>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Start Time -->
+                <div class="col-12 col-lg-6">
+                  <label class="form-label fw-bold text-uppercase small">
+                    {{ 'MEETING_FORM.START_TIME' | translate }}
+                  </label>
+
+                  <div class="input-group input-clickable  border-left" (click)="openPicker(startInput)">
+                    <input
+                      #startInput
+                      type="time"
+                      class="form-control form-control-lg no-native-icon border-radius-sm"
+                      [(ngModel)]="startTime"
+                    />
+                    <span class="input-group-text">
+                      <i class="bi bi-clock"></i>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- End Time -->
+                <div class="col-12 col-lg-6">
+                  <label class="form-label fw-bold text-uppercase small">
+                    {{ 'MEETING_FORM.END_TIME' | translate }}
+                  </label>
+
+                  <div class="input-group input-clickable  border-left" (click)="openPicker(endInput)">
+                    <input
+                      #endInput
+                      type="time"
+                      class="form-control form-control-lg no-native-icon border-radius-sm"
+                      [(ngModel)]="endTime"
+                    />
+                    <span class="input-group-text">
+                      <i class="bi bi-clock"></i>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Meeting Level -->
+                <div class="col-12 col-lg-6">
+                  <label class="form-label fw-bold text-uppercase small">{{
+                    'MEETING_FORM.LEVEL' | translate
+                  }}</label>
+                  <select class="form-select form-select-lg" [(ngModel)]="meetingLevel">
+                    <option *ngFor="let level of meetingLevels" [value]="level">{{ level }}</option>
+                  </select>
+                </div>
+
+                <!-- Meeting Type -->
+                <div class="col-12 col-lg-6">
+                  <label class="form-label fw-bold text-uppercase small">{{
+                    'MEETING_FORM.TYPE' | translate
+                  }}</label>
+                  <select class="form-select form-select-lg" [(ngModel)]="meetingType">
+                    <option *ngFor="let type of meetingTypes" [value]="type">{{ type }}</option>
+                  </select>
+                </div>
+
+                <!-- Building -->
+                <div class="col-12 col-lg-6">
+                  <label class="form-label fw-bold text-uppercase small">{{
+                    'MEETING_FORM.BUILDING' | translate
+                  }}</label>
+                  <select class="form-select form-select-lg" [(ngModel)]="building">
+                    <option value="">Choose Meeting Location</option>
+                    <option value="main">Main Building</option>
+                    <option value="annex">Annex Building</option>
+                  </select>
+                </div>
+
+                <!-- Meeting Room -->
+                <div class="col-12 col-lg-6">
+                  <label class="form-label fw-bold text-uppercase small">{{
+                    'MEETING_FORM.ROOM' | translate
+                  }}</label>
+                  <select class="form-select form-select-lg" [(ngModel)]="meetingRoom">
+                    <option value="">Choose Meeting Room</option>
+                    <option value="room1">Conference Room 1</option>
+                    <option value="room2">Conference Room 2</option>
+                  </select>
+                </div>
+
+                <!-- Features -->
+                <div class="col-12">
+                  <div class="row g-3">
+                    <!-- Coffee & Tea -->
+                    <div class="col-12 col-sm-6 col-lg-3">
+                      <div
+                        class="feature-card p-3 rounded-3"
+                        [class.active]="features.coffeeAndTea"
+                      >
+                        <div class="d-flex align-items-start justify-content-between mb-3">
+                          <i class="bi bi-cup-hot fs-4"></i>
+                          <div class="form-check form-switch">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              role="switch"
+                              [checked]="features.coffeeAndTea"
+                              (change)="toggleFeature('coffeeAndTea')"
+                            />
+                          </div>
+                        </div>
+                        <p class="mb-0">{{ 'MEETING_FORM.COFFEE_TEA' | translate }}</p>
+                      </div>
+                    </div>
+
+                    <!-- Receptionist -->
+                    <div class="col-12 col-sm-6 col-lg-3">
+                      <div
+                        class="feature-card p-3 rounded-3"
+                        [class.active]="features.receptionist"
+                      >
+                        <div class="d-flex align-items-start justify-content-between mb-3">
+                          <i class="bi bi-person-badge fs-4"></i>
+                          <div class="form-check form-switch">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              role="switch"
+                              [checked]="features.receptionist"
+                              (change)="toggleFeature('receptionist')"
+                            />
+                          </div>
+                        </div>
+                        <p class="mb-0">{{ 'MEETING_FORM.RECEPTIONIST' | translate }}</p>
+                      </div>
+                    </div>
+
+                    <!-- Valet Parking -->
+                    <div class="col-12 col-sm-6 col-lg-3">
+                      <div
+                        class="feature-card p-3 rounded-3"
+                        [class.active]="features.valetParking"
+                      >
+                        <div class="d-flex align-items-start justify-content-between mb-3">
+                          <i class="bi bi-car-front fs-4"></i>
+                          <div class="form-check form-switch">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              role="switch"
+                              [checked]="features.valetParking"
+                              (change)="toggleFeature('valetParking')"
+                            />
+                          </div>
+                        </div>
+                        <p class="mb-0">{{ 'MEETING_FORM.VALET' | translate }}</p>
+                      </div>
+                    </div>
+
+                    <!-- IT Department -->
+                    <div class="col-12 col-sm-6 col-lg-3">
+                      <div
+                        class="feature-card p-3 rounded-3"
+                        [class.active]="features.itDepartment"
+                      >
+                        <div class="d-flex align-items-start justify-content-between mb-3">
+                          <i class="bi bi-code-slash fs-4"></i>
+                          <div class="form-check form-switch">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              role="switch"
+                              [checked]="features.itDepartment"
+                              (change)="toggleFeature('itDepartment')"
+                            />
+                          </div>
+                        </div>
+                        <p class="mb-0">{{ 'MEETING_FORM.NOTIFY_IT' | translate }}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="card bg-light border-0 shadow-sm mb-lg-4">
+          <div class="card-body p-4">
+            <div class="row align-items-center g-3 justify-content-between">
+              <div class="col-12 col-md-auto">
+                <button
+                  class="btn btn-outline-dark btn-lg w-100 w-md-auto shadow-sm"
+                  (click)="saveAsDraft()"
+                >
+                  {{ 'BUTTON.SAVE_AS_DRAFT' | translate }}
+                </button>
+              </div>
+              <div class="col-12 col-md-auto">
+                <button
+                  class="btn btn-dark btn-lg w-100 w-md-auto shadow-sm d-flex align-items-center justify-content-center gap-2"
+                  (click)="nextStep()"
+                >
+                  <span>{{ 'BUTTON.NEXT' | translate }}</span>
+                  <i
+                    [ngClass]="isArabic() ? 'bi bi-arrow-left-circle' : 'bi bi-arrow-right-circle'"
+                  ></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

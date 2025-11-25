@@ -1,0 +1,258 @@
+<div class="meeting-details-container">
+  <div class="container-xxxl">
+    <div class="row">
+      <div class="col-12 main-content">
+        <!-- Header Section -->
+        <header class="meeting-header">
+          <!-- Breadcrumb -->
+          <nav aria-label="breadcrumb" class="breadcrumb-nav">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a routerLink="/all-meetings" class="breadcrumb-link">All Meetings</a>
+              </li>
+              <li class="breadcrumb-item breadcrumb-arrow">
+                <svg width="20" height="20" viewBox="0 0 18 18" fill="none">
+                  <path
+                    [attr.d]="svgPaths.arrowRight"
+                    stroke="black"
+                    stroke-opacity="0.88"
+                    stroke-width="0.833333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </li>
+              <li class="breadcrumb-item active">Meeting Details</li>
+            </ol>
+          </nav>
+
+          <!-- Title -->
+          <h1 class="meeting-title">Internal Delegations Discussion With CEO</h1>
+        </header>
+
+        <!-- Meeting Details Section -->
+        <section class="meeting-details-section">
+          <div class="section-header">
+            <h2 class="section-title">Meeting Details</h2>
+            <p class="section-subtitle">Date, Status and Type.</p>
+          </div>
+
+          <!-- Info Cards Grid -->
+          <div class="row g-3 g-md-4 info-cards-grid">
+            <div
+              *ngFor="let card of infoCards; let i = index"
+              class="col-xl col-lg-4 col-md-6 col-sm-6"
+            >
+              <div class="info-card" [ngClass]="card.bgColor" [class.status-card]="card.border">
+                <div class="card-icon-wrapper">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path
+                      [attr.d]="card.icon"
+                      stroke="black"
+                      stroke-opacity="0.88"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      fill="none"
+                    />
+                  </svg>
+                </div>
+                <p class="card-label" [class.status-label]="card.border">{{ card.label }}</p>
+                <p class="card-value">{{ card.value }}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Collapsible Sections -->
+        <section class="collapsible-sections">
+          <!-- Participants List -->
+          <div
+            class="collapsible-card"
+            [class.expanded]="participantsExpanded"
+            (click)="toggleParticipants()"
+          >
+            <div class="collapsible-header">
+              <h3 class="collapsible-title">Participants List</h3>
+              <div class="collapsible-toggle">
+                <span>View</span>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 18 18"
+                  fill="none"
+                  [class.rotated]="participantsExpanded"
+                >
+                  <path
+                    [attr.d]="svgPaths.arrowDown"
+                    stroke="black"
+                    stroke-opacity="0.88"
+                    stroke-width="0.833333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div class="collapsible-content" *ngIf="participantsExpanded">
+              <p class="text-muted">Participant details would appear here...</p>
+            </div>
+          </div>
+
+          <!-- Agenda Items -->
+          <div class="collapsible-card" [class.expanded]="agendaExpanded" (click)="toggleAgenda()">
+            <div class="collapsible-header">
+              <h3 class="collapsible-title">Agenda Items</h3>
+              <div class="collapsible-toggle">
+                <span>View</span>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 18 18"
+                  fill="none"
+                  [class.rotated]="agendaExpanded"
+                >
+                  <path
+                    [attr.d]="svgPaths.arrowDown"
+                    stroke="black"
+                    stroke-opacity="0.88"
+                    stroke-width="0.833333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div class="collapsible-content" *ngIf="agendaExpanded">
+              <p class="text-muted">Agenda items would appear here...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Meeting Report Section -->
+        <section class="meeting-report-section">
+          <div class="report-card">
+            <div class="report-header">
+              <div class="report-info">
+                <h3 class="report-title">Meeting Report</h3>
+                <p class="report-subtitle">
+                  We've prepared a detailed report for this meeting. check the links below.
+                </p>
+              </div>
+            </div>
+
+            <hr class="divider" />
+
+            <!-- Links -->
+            <div class="row g-3 g-md-4">
+              <div class="col-md-6">
+                <div class="link-card">
+                  <svg width="24" height="24" viewBox="0 0 21 21" fill="none" class="link-icon">
+                    <path
+                      [attr.d]="svgPaths.videoPlay"
+                      stroke="black"
+                      stroke-opacity="0.88"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-miterlimit="10"
+                      fill="none"
+                    />
+                  </svg>
+                  <p class="link-label">Recording Link</p>
+                  <div class="link-content justify-content-between">
+                    <p class="link-url">https://Company-my.sharepoint.com/personal/IslamEmad</p>
+                    <button
+                      class="btn-copy"
+                      (click)="
+                        copyToClipboard(
+                          'recording',
+                          'https://Company-my.sharepoint.com/personal/IslamEmad'
+                        )
+                      "
+                    >
+                      <svg width="20" height="20" viewBox="0 0 18 18" fill="none">
+                        <path
+                          [attr.d]="svgPaths.copy"
+                          stroke="black"
+                          stroke-opacity="0.88"
+                          stroke-width="0.833333"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          fill="none"
+                        />
+                      </svg>
+                      <span>{{ copiedLink === 'recording' ? 'Copied!' : 'Copy' }}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="link-card">
+                  <svg width="24" height="24" viewBox="0 0 19 21" fill="none" class="link-icon">
+                    <path
+                      [attr.d]="svgPaths.document"
+                      stroke="black"
+                      stroke-opacity="0.88"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-miterlimit="10"
+                      fill="none"
+                    />
+                  </svg>
+                  <p class="link-label">Meeting Report Link</p>
+                  <div class="link-content justify-content-between">
+                    <p class="link-url">https://Company-my.sharepoint.com/personal/IslamEmad</p>
+                    <button
+                      class="btn-copy"
+                      (click)="
+                        copyToClipboard(
+                          'report',
+                          'https://Company-my.sharepoint.com/personal/IslamEmad'
+                        )
+                      "
+                    >
+                      <svg width="20" height="20" viewBox="0 0 18 18" fill="none">
+                        <path
+                          [attr.d]="svgPaths.copy"
+                          stroke="black"
+                          stroke-opacity="0.88"
+                          stroke-width="0.833333"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          fill="none"
+                        />
+                      </svg>
+                      <span>{{ copiedLink === 'report' ? 'Copied!' : 'Copy' }}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Share Section -->
+        <section class="share-section">
+          <div class="share-card">
+            <div class="share-content">
+              <div class="share-info">
+                <h3 class="share-title">Share Meeting Report with participants</h3>
+                <p class="share-subtitle">You haven't shared Meeting Documents with anyone yet.</p>
+              </div>
+              <button class="btn btn-dark btn-share">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.1101 13.6502L13.6901 10.0602M7.40005 6.32015L15.8901 3.49015C19.7001 2.22015 21.7701 4.30015 20.5101 8.11015L17.6801 16.6002C15.7801 22.3102 12.6601 22.3102 10.7601 16.6002L9.92005 14.0802L7.40005 13.2402C1.69005 11.3402 1.69005 8.23015 7.40005 6.32015Z" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+                <span>Share</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

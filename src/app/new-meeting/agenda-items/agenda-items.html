@@ -1,0 +1,173 @@
+<div class="agenda-items-wrapper">
+  <!-- Main Content -->
+  <div class="container mt-4 mt-lg-5">
+    <!-- Form Card -->
+    <div class="row justify-content-center">
+      <div class="col-12 col-xxl-11">
+        <div class="card border rounded-3 shadow-sm mb-4">
+          <div class="card-header bg-white p-4 p-lg-5 pb-0 border-0">
+            <!-- Section Header -->
+            <div class="mb-4">
+              <h4 class="fw-bold mb-2">{{ 'AGENDA.TITLE' | translate }}</h4>
+              <p class="text-muted mb-0">{{ 'AGENDA.SUBTITLE' | translate }}</p>
+              <hr class="my-4" />
+            </div>
+          </div>
+          <div class="card-body p-4 p-lg-5 pt-0">
+            <!-- Agenda Items List -->
+            <div class="agenda-items-list">
+              <div
+                *ngFor="let item of agendaItems; let i = index; trackBy: trackByAgendaId"
+                class="agenda-item-row mb-4 pb-4"
+                [class.border-bottom]="i !== agendaItems.length - 1"
+              >
+                <div class="row g-3 g-lg-4">
+                  <!-- Item Number Badge -->
+                  <div class="col-12">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                      <span class="badge bg-dark rounded-pill px-3 py-2"
+                        >{{ 'AGENDA.ITEM_LABEL' | translate }} {{ i + 1 }}</span
+                      >
+                      <button
+                        *ngIf="agendaItems.length > 1"
+                        class="btn btn-sm btn-outline-danger rounded-circle"
+                        (click)="removeAgendaItem(item.id)"
+                        style="width: 32px; height: 32px; padding: 0"
+                      >
+                        <div class="cross-icon">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            fill="currentColor"
+                            class="bi bi-x"
+                            viewBox="0 0 16 16"
+                            style="vertical-align: bottom"
+                          >
+                            <path
+                              d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 
+             .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 
+             8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 
+             8 4.646 5.354a.5.5 0 0 1 0-.708z"
+                            />
+                          </svg>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Agenda Item Title -->
+                  <div class="col-12 col-md-6 col-xl-3">
+                    <label class="form-label fw-bold text-uppercase small">{{
+                      'AGENDA.AGENDA_TITLE_LABEL' | translate
+                    }}</label>
+                    <input
+                      type="text"
+                      class="form-control form-control-lg"
+                      placeholder="{{ 'AGENDA.AGENDA_TITLE_PLACEHOLDER' | translate }}"
+                      [(ngModel)]="item.title"
+                    />
+                  </div>
+
+                  <!-- Agenda Item Description -->
+                  <div class="col-12 col-md-6 col-xl-3">
+                    <label class="form-label fw-bold text-uppercase small">{{
+                      'AGENDA.AGENDA_DESCRIPTION_LABEL' | translate
+                    }}</label>
+                    <input
+                      type="text"
+                      class="form-control form-control-lg"
+                      placeholder="{{ 'AGENDA.AGENDA_DESCRIPTION_PLACEHOLDER' | translate }}"
+                      [(ngModel)]="item.description"
+                    />
+                  </div>
+
+                  <!-- Estimated Duration -->
+                  <div class="col-12 col-md-6 col-xl-2">
+                    <label class="form-label fw-bold text-uppercase small">{{
+                      'AGENDA.DURATION_LABEL' | translate
+                    }}</label>
+                    <select class="form-select form-select-lg" [(ngModel)]="item.duration">
+                      <option *ngFor="let duration of durationOptions" [value]="duration">
+                        {{ duration }}
+                      </option>
+                    </select>
+                  </div>
+
+                  <!-- Presenter -->
+                  <div class="col-12 col-md-6 col-xl-4">
+                    <label class="form-label fw-bold text-uppercase small">{{
+                      'AGENDA.PRESENTER_LABEL' | translate
+                    }}</label>
+                    <input
+                      type="text"
+                      class="form-control form-control-lg"
+                      placeholder="{{ 'AGENDA.PRESENTER_PLACEHOLDER' | translate }}"
+                      [(ngModel)]="item.presenter"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Add Agenda Item Button -->
+            <div class="d-flex justify-content-end mt-4">
+              <button
+                class="btn btn-success btn-lg d-flex align-items-center gap-2 shadow-sm add-item-btn"
+                (click)="addAgendaItem()"
+              >
+                <i class="bi bi-plus-circle"></i>
+                <span>{{ 'BUTTON.ADD_AGENDA_ITEM' | translate }}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="card bg-light border-0 shadow-sm mb-4">
+          <div class="card-body p-4">
+            <div class="row align-items-center g-3 justify-content-between">
+              <!-- Save as Draft -->
+              <div class="col-12 col-md-auto">
+                <button
+                  class="btn btn-outline-dark btn-lg w-100 w-md-auto shadow-sm"
+                  (click)="saveAsDraft()"
+                >
+                  {{"BUTTON.SAVE_AS_DRAFT" | translate}}
+                </button>
+              </div>
+
+              <!-- Back and Next Buttons -->
+              <div class="col-12 col-md-auto">
+                <div class="d-flex gap-3 justify-content-end flex-wrap">
+                  <button
+                    class="btn btn-outline-dark btn-lg shadow-sm d-flex align-items-center gap-2"
+                    (click)="goBack()"
+                  >
+                    <i
+                      [ngClass]="
+                        isArabic() ? 'bi bi-arrow-right-circle' : 'bi bi-arrow-left-circle'
+                      "
+                    ></i>
+                    <span>{{"BUTTON.BACK" | translate}}</span>
+                  </button>
+                  <button
+                    class="btn btn-dark btn-lg shadow-sm d-flex align-items-center gap-2"
+                    (click)="nextStep()"
+                  >
+                    <span>{{"BUTTON.NEXT" | translate}}</span>
+                    <i
+                      [ngClass]="
+                        isArabic() ? 'bi bi-arrow-left-circle' : 'bi bi-arrow-right-circle'
+                      "
+                    ></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

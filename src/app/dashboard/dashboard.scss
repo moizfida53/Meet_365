@@ -1,0 +1,574 @@
+// ============================================
+// Variables
+// ============================================
+$primary-color: #28282b;
+$online-color: #003eb3;
+$offline-color: #ad6800;
+$text-primary: rgba(0, 0, 0, 0.88);
+$text-secondary: rgba(0, 0, 0, 0.45);
+$border-color: #dadadd;
+$bg-light: #f7f7f8;
+$bg-dark: #EEEEF0;
+$bg-lighter: #F7F7F8;
+$white: #ffffff;
+
+$breakpoint-xl: 1440px;
+$breakpoint-lg: 1200px;
+$breakpoint-md: 992px;
+$breakpoint-sm: 768px;
+$breakpoint-xs: 576px;
+
+// ============================================
+// Mixins
+// ============================================
+@mixin respond-to($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}
+
+// ============================================
+// Main Dashboard Styles
+// ============================================
+.dashboard {
+  // min-height: 100vh;
+  background: $white;
+  font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+.dashboard-container{
+    @include respond-to($breakpoint-lg) {
+    flex-wrap: wrap;
+  }
+}
+// ============================================
+// Main Content
+// ============================================
+.dashboard-main {
+  // max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px;
+
+  @include respond-to($breakpoint-md) {
+    padding: 24px 16px;
+  }
+}
+
+// ============================================
+// Title Section
+// ============================================
+.title-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.month-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  h2 {
+    font-size: 24px;
+    font-weight: bold;
+    color: $text-primary;
+    margin: 0;
+
+    @include respond-to($breakpoint-sm) {
+      font-size: 20px;
+    }
+  }
+
+  .dropdown-icon {
+    width: 24px;
+    height: 24px;
+    color: $text-primary;
+    cursor: pointer;
+  }
+}
+
+.week-navigation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  .nav-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: $text-primary;
+    transition: all 0.3s ease;
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    &:hover {
+      color: $primary-color;
+      transform: scale(1.1);
+    }
+  }
+
+  .week-label {
+    font-size: 16px;
+    font-weight: bold;
+    color: $text-primary;
+  }
+
+  .week-range {
+    font-size: 14px;
+    color: $text-primary;
+  }
+}
+// ////////////////////////////////////////////////////////////////////////////
+// Color variables
+$primary-dark: #28282b;
+$primary-light: #dadadd;
+$text-dark: rgba(0, 0, 0, 0.88);
+$text-white: #ffffff;
+
+.tabs-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+    margin-bottom:10px;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: transparent;
+    transition: background-color 0.2s ease-in-out;
+  }
+
+  &.active::after {
+    background-color: $primary-dark;
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.tab-label {
+  margin: 0;
+  font-family: 'Satoshi', sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  white-space: nowrap;
+  color: $text-dark;
+  font-weight: 400;
+  transition: all 0.2s ease-in-out;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: 13px;
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    font-size: 12px;
+  }
+
+  &.active {
+    font-weight: 700;
+    color: $primary-dark;
+    text-transform: capitalize;
+  }
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 23px;
+  min-width: 23px;
+  padding: 8px;
+  background-color: $primary-light;
+  border-radius: 18px;
+  transition: background-color 0.2s ease-in-out;
+
+  @media (max-width: $breakpoint-md) {
+    height: 21px;
+    min-width: 21px;
+    padding: 6px;
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    height: 20px;
+    min-width: 20px;
+    padding: 5px;
+  }
+
+  &.active {
+    background-color: $primary-dark;
+  }
+}
+
+.badge-text {
+  margin: 0;
+  font-family: 'Satoshi', sans-serif;
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+  color: $text-dark;
+  font-weight: 400;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: 11px;
+    line-height: 18px;
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    font-size: 10px;
+    line-height: 16px;
+  }
+
+  .badge.active & {
+    color: $text-white;
+  }
+}
+
+.divider {
+  position: absolute;
+  left: 0;
+  top: 55px;
+  width: 100%;
+  height: 0;
+
+  @media (max-width: $breakpoint-sm) {
+    top: auto;
+    bottom: 0;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 1px;
+  }
+}
+// ============================================
+// Search Section
+// ============================================
+.search-section {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding: 0 1rem;
+
+  @include respond-to($breakpoint-md) {
+    justify-content: stretch;
+  }
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  background: $white;
+  max-width: 443px;
+  width: 100%;
+
+  .search-icon {
+    width: 24px;
+    height: 24px;
+    color: $text-secondary;
+    flex-shrink: 0;
+  }
+
+  input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: $text-primary;
+    min-width: 0;
+
+    &::placeholder {
+      color: $text-secondary;
+    }
+  }
+
+  .btn-search {
+    padding: 8px 16px;
+    background: $primary-color;
+    color: $white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+}
+
+// ============================================
+// Calendar Grid
+// ============================================
+.calendar-section {
+  overflow-x: auto;
+  margin: 0 -32px;
+  padding: 0 32px;
+  height: 37rem;
+  
+  @include respond-to($breakpoint-md) {
+    margin: 0 -16px;
+    padding: 0 16px;
+  }
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(180px, 1fr));
+  border-bottom: 1px solid $border-color;
+  min-width: 1200px;
+  height: 100%;
+  grid-template-rows: auto 1fr; // Header takes auto height, content takes remaining space
+}
+
+// ============================================
+// Day Column
+// ============================================
+.day-column {
+  border: 1px solid #D9D9D9;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden; // Prevent overflow from the column itself
+
+  &.first {
+    .day-header {
+      border-top-left-radius: 8px;
+    }
+
+    .meetings-container {
+      border-left: 1px solid #dadadd;
+    }
+  }
+
+  &.last {
+    .day-header {
+      border-top-right-radius: 8px;
+    }
+
+    .meetings-container {
+      border-right: 1px solid #dadadd;
+    }
+  }
+}
+
+.calendar-grid {
+  .day-column {
+    .day-header {
+      background: $bg-light;
+      padding: 4px 0;
+      text-align: center;
+      font-size: 14px;
+      color: $text-primary;
+      border-bottom: 1px solid $border-color;
+      border-radius: 8px 8px 0px 0px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      flex-shrink: 0; // Prevent header from shrinking
+    }
+
+    // Alternate colors
+    &:nth-child(even) .day-header {
+      background: $bg-lighter;
+    }
+
+    &:nth-child(odd) .day-header {
+      background: $bg-dark;
+    }
+  }
+}
+
+.meetings-container {
+  padding: 24px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-y: auto; // Enable vertical scrolling
+  overflow-x: hidden;
+  flex: 1; // Take remaining space
+  
+  // Custom scrollbar styling
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #d9d9d9;
+    border-radius: 3px;
+    
+    &:hover {
+      background: #b8b8b8;
+    }
+  }
+
+  // Firefox scrollbar
+  scrollbar-width: thin;
+  scrollbar-color: #d9d9d9 transparent;
+
+  @include respond-to($breakpoint-sm) {
+    padding: 16px 6px;
+    gap: 16px;
+  }
+}
+// ============================================
+// Meeting Card
+// ============================================
+.meeting-card {
+  border: 1px solid;
+  margin: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: all 0.3s ease;
+  padding: 18px;
+  border-radius: 8px;
+
+  &.online {
+    border: none;
+
+    background-color: #E6F4FF;
+
+    .meeting-time {
+      background: $online-color;
+    }
+
+    .meeting-type {
+      color: $online-color;
+
+      .type-icon {
+        color: $online-color;
+      }
+    }
+  }
+
+  &.offline {
+    border: none;
+
+    background-color: #FFFBE6;
+    .meeting-time {
+      background: $offline-color;
+    }
+
+    .meeting-type {
+      color: $offline-color;
+
+      .type-icon {
+        color: $offline-color;
+      }
+    }
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.meeting-time {
+  color: $white;
+  font-size: 12px;
+  padding: 8px 12px;
+  border-radius: 18px;
+  text-align: center;
+  align-self: flex-start;
+}
+
+.meeting-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meeting-title {
+  font-size: 14px;
+  color: $text-primary;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.meeting-type {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+
+  .type-icon {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+.meeting-location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: $text-primary;
+
+  span {
+    flex: 1;
+  }
+
+  .arrow-icon {
+    width: 11px;
+    height: 11px;
+    color: $text-primary;
+    opacity: 0.88;
+  }
+}
+
+// ============================================
+// Responsive Overrides
+// ============================================
+@include respond-to($breakpoint-xs) {
+  .dashboard-main {
+    padding: 16px 8px;
+  }
+
+  // .calendar-grid {
+  //   grid-template-columns: repeat(7, minmax(140px, 1fr));
+  //   min-width: 800px;
+  // }
+
+  .meeting-card {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .meeting-title {
+    font-size: 13px;
+  }
+}

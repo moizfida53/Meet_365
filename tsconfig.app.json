@@ -8,7 +8,9 @@
   },
   "include": [
     "src/**/*.ts"
-  ],
+,
+"src/languageSwitcher.ts"
+],
   "exclude": [
     "src/**/*.spec.ts"
   ]

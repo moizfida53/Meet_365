@@ -1,0 +1,501 @@
+// Variables
+$primary-color: #28282b;
+$secondary-color: #f7f7f8;
+$success-color: #389e0d;
+$danger-color: #dc3545;
+$border-color: #dadadd;
+$text-primary: rgba(0, 0, 0, 0.88);
+$text-secondary: rgba(0, 0, 0, 0.65);
+$text-muted: rgba(0, 0, 0, 0.45);
+
+// Mixins
+@mixin transition($properties...) {
+  transition: $properties;
+}
+
+@mixin box-shadow($shadow) {
+  box-shadow: $shadow;
+}
+
+@mixin hover-lift {
+  @include transition(transform 0.2s ease, box-shadow 0.2s ease);
+  
+  &:hover {
+    transform: translateY(-2px);
+    @include box-shadow(0 8px 24px rgba(0, 0, 0, 0.12));
+  }
+}
+
+@mixin responsive-grid($columns, $gap) {
+  display: grid;
+  grid-template-columns: repeat($columns, 1fr);
+  gap: $gap;
+}
+
+// Base styles
+.agenda-items-wrapper {
+  font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: $text-primary;
+  
+  // Header Navigation
+  .header-bar {
+    background-color: $secondary-color !important;
+    @include box-shadow(0 2px 8px rgba(0, 0, 0, 0.05));
+    
+    @media (max-width: 991.98px) {
+      .row > div {
+        text-align: center;
+        
+        &:last-child {
+          justify-content: center !important;
+        }
+      }
+    }
+  }
+
+  .logo-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    
+    svg {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+    }
+  }
+
+  .nav-tab {
+    @include transition(color 0.2s ease);
+    font-size: 14px;
+    
+    &:hover {
+      color: $primary-color !important;
+      text-decoration: none;
+    }
+    
+    i {
+      font-size: 20px;
+    }
+  }
+
+  .user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid $border-color;
+    @include transition(border-color 0.2s ease);
+    
+    &:hover {
+      border-color: $primary-color;
+    }
+  }
+.pb-0{
+  padding-bottom: 0 !important;
+}
+
+.pt-0{
+  padding-top: 0 !important;
+}
+.w-fit-content{
+  min-width: fit-content;
+}
+  // Progress Indicator
+  .progress-indicator {
+    position: relative;
+    padding: 0 1rem;
+    
+    .progress-line-full {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70%;
+      height: 2px;
+      background: $primary-color;
+      z-index: 0;
+      
+      @media (max-width: 767.98px) {
+        width: 80%;
+      }
+    }
+
+    .step-item {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      max-width: 150px;
+      
+      @media (max-width: 575.98px) {
+        max-width: 100px;
+      }
+    }
+
+    .step-circle {
+      width: 40px;
+      height: 40px;
+      border: 2px solid $primary-color;
+      @include transition(all 0.3s ease);
+      
+      @media (max-width: 575.98px) {
+        width: 32px;
+        height: 32px;
+      }
+      
+      &.bg-light {
+        background-color: #eeeef0 !important;
+      }
+    }
+
+    .step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: $border-color;
+      @include transition(all 0.3s ease);
+      
+      &.active {
+        background-color: $primary-color;
+        width: 14px;
+        height: 14px;
+      }
+    }
+
+    .step-label {
+      font-size: 14px;
+      color: $text-primary;
+      font-weight: 400;
+      
+      @media (max-width: 575.98px) {
+        font-size: 11px;
+      }
+    }
+
+    .step-item.active,
+    .step-item.completed {
+      .step-circle {
+        border-color: $primary-color;
+      }
+    }
+  }
+.scroll-content{
+    height: 19rem;
+  overflow: scroll;
+}
+  // Form Styles
+  .card {
+    border: 1px solid $border-color !important;
+    @include transition(box-shadow 0.3s ease);
+    
+    &:hover {
+      @include box-shadow(0 8px 24px rgba(0, 0, 0, 0.08));
+    }
+  }
+
+  .form-label {
+    font-size: 12px;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+    color: $text-primary;
+  }
+
+  .form-control,
+  .form-select {
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    font-size: 14px;
+    padding: 12px 16px;
+    @include transition(all 0.2s ease);
+    
+    &:focus {
+      border-color: $primary-color;
+      @include box-shadow(0 0 0 0.2rem rgba(40, 40, 43, 0.1));
+    }
+    
+    &::placeholder {
+      color: $text-muted;
+    }
+  }
+
+  // Agenda Items List
+  .agenda-items-list {
+    margin-top: 2rem;
+  }
+
+
+  // Add Item Button
+  .add-item-btn {
+    background-color: $success-color;
+    border-color: $success-color;
+    font-weight: 500;
+    @include transition(all 0.2s ease);
+    
+    &:hover {
+      background-color: darken($success-color, 8%);
+      border-color: darken($success-color, 8%);
+      transform: translateY(-2px);
+      @include box-shadow(0 6px 20px rgba($success-color, 0.3));
+    }
+    
+    i {
+      font-size: 20px;
+    }
+  }
+
+  // Buttons
+  .btn {
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    @include transition(all 0.2s ease);
+    
+    &-dark {
+      background-color: $primary-color;
+      border-color: $primary-color;
+      
+      &:hover {
+        background-color: lighten($primary-color, 10%);
+        border-color: lighten($primary-color, 10%);
+        transform: translateY(-1px);
+      }
+    }
+    
+    &-outline-dark {
+      border: 1px solid $text-primary;
+      color: $text-primary;
+      
+      &:hover {
+        background-color: $primary-color;
+        border-color: $primary-color;
+        color: white;
+      }
+    }
+
+    &-outline-danger {
+      border: 1px solid $danger-color;
+      color: $danger-color;
+      
+      &:hover {
+        background-color: $danger-color;
+        border-color: $danger-color;
+        color: white;
+        // transform: scale(1.05);
+      }
+    }
+    
+    &-lg {
+      padding: 12px 24px;
+    }
+  }
+
+  // // Responsive adjustments for Agenda Items
+  // @media (max-width: 1399.98px) {
+  //   .agenda-item-row {
+  //     .row {
+  //       > [class*="col-xl-"] {
+  //         // Adjust columns for smaller screens
+  //       }
+  //     }
+  //   }
+  // }
+
+  @media (max-width: 991.98px) {
+    .container-fluid {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    
+    .card-body {
+      padding: 2rem !important;
+    }
+
+    .agenda-item-row {
+      .row {
+        // Stack items more efficiently
+        > div {
+          margin-bottom: 0.5rem;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    h2 {
+      font-size: 1.5rem;
+    }
+    
+    h4 {
+      font-size: 1.25rem;
+    }
+    
+    .form-control,
+    .form-select {
+      font-size: 16px; // Prevents zoom on iOS
+    }
+
+    .btn-lg {
+      padding: 10px 20px;
+      font-size: 14px;
+    }
+
+    .add-item-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .card-body {
+      padding: 1.5rem !important;
+    }
+    
+    .badge {
+      font-size: 11px !important;
+    }
+
+    .agenda-item-row {
+      &:hover {
+        padding: 0.5rem;
+      }
+    }
+  }
+
+  // Animations
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .card {
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  // Utility classes
+  .shadow-sm {
+    @include box-shadow(0 2px 8px rgba(0, 0, 0, 0.08) !important);
+  }
+
+  // Remove button animation
+  .btn-outline-danger {
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background-color: rgba($danger-color, 0.1);
+      transform: translate(-50%, -50%);
+      @include transition(width 0.3s ease, height 0.3s ease);
+    }
+    
+    &:hover::before {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  // Print styles
+  @media print {
+    .header-bar,
+    .user-menu,
+    .btn,
+    .add-item-btn {
+      display: none !important;
+    }
+    
+    .card {
+      border: 1px solid #000 !important;
+      @include box-shadow(none !important);
+    }
+
+    .agenda-item-row {
+      page-break-inside: avoid;
+    }
+  }
+
+  // Accessibility improvements
+  .form-control:focus,
+  .form-select:focus,
+  .btn:focus {
+    outline: 2px solid $primary-color;
+    outline-offset: 2px;
+  }
+
+  // Loading state (for future use)
+  .loading {
+    pointer-events: none;
+    opacity: 0.6;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 20px;
+      height: 20px;
+      margin: -10px 0 0 -10px;
+      border: 2px solid $primary-color;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+// Bootstrap customization
+.form-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+// Custom scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $secondary-color;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $border-color;
+  border-radius: 4px;
+  
+  &:hover {
+    background: darken($border-color, 10%);
+  }
+}
+
+// Smooth scrolling
+html {
+  scroll-behavior: smooth;
+}

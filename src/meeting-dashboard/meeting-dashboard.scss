@@ -1,0 +1,666 @@
+// Variables
+$primary-color: #28282b;
+$secondary-color: #f7f7f8;
+$success-color: #d9f7be;
+$warning-color: #ad8b00;
+$danger-color: #cf1322;
+$border-color: #dadadd;
+$text-primary: rgba(0, 0, 0, 0.88);
+$text-secondary: rgba(0, 0, 0, 0.65);
+$text-muted: rgba(0, 0, 0, 0.45);
+
+// Mixins
+@mixin transition($properties...) {
+  transition: $properties;
+}
+
+@mixin box-shadow($shadow) {
+  box-shadow: $shadow;
+}
+
+@mixin hover-lift {
+  @include transition(transform 0.2s ease, box-shadow 0.2s ease);
+  
+  &:hover {
+    transform: translateY(-2px);
+    @include box-shadow(0 6px 20px rgba(0, 0, 0, 0.1));
+  }
+}
+
+@mixin scrollbar-dark {
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+  }
+}
+
+@mixin scrollbar-light {
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: $secondary-color;
+    border-radius: 4px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: $border-color;
+    border-radius: 4px;
+    
+    &:hover {
+      background: darken($border-color, 10%);
+    }
+  }
+}
+.bg-yellow{
+  background-color: #FFFFB8 !important;
+}
+// Base styles
+.meeting-dashboard-wrapper {
+  font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: $text-primary;
+  
+  // Header
+  .dashboard-header {
+    border-bottom: 1px solid $border-color;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.95);
+    
+    h5 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+  }
+  
+  // Main Grid
+  .dashboard-grid {
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  
+  // Section Wrapper
+  .section-wrapper {
+    // height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  // Section Tabs
+  .section-tab {
+    h6 {
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    
+    hr {
+      margin: 0;
+      border-color: $border-color;
+      opacity: 1;
+    }
+  }
+  
+  // Agenda Items
+  .agenda-list {
+    flex: 1;
+    overflow-y: auto;
+    max-height: calc(100vh - 270px);
+    @include scrollbar-light;
+    padding-right: 0.5rem;
+  }
+  
+  .agenda-item {
+    animation: slideInLeft 0.3s ease-out;
+    animation-fill-mode: backwards;
+    
+    @for $i from 1 through 10 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{$i * 0.05}s;
+      }
+    }
+  }
+  
+  .agenda-content {
+    @include transition(all 0.3s ease);
+    @include box-shadow(0 2px 8px rgba(0, 0, 0, 0.05));
+    
+    &:hover {
+      @include box-shadow(0 4px 12px rgba(0, 0, 0, 0.1));
+    }
+  }
+  
+  .agenda-ongoing {
+    .agenda-content {
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+  }
+  
+  // Note Type Selector
+  .note-type-selector {
+    .btn-note-type {
+      background: transparent;
+      border: none;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0;
+      cursor: pointer;
+      @include transition(all 0.2s ease);
+      opacity: 0.7;
+      
+      &.active {
+        opacity: 1;
+        
+        i {
+          color: white;
+          transform: scale(1.1);
+        }
+      }
+      
+      &:hover {
+        opacity: 1;
+      }
+      
+      i {
+        font-size: 14px;
+      }
+      
+      span {
+        font-size: 12px;
+      }
+    }
+  }
+  
+  // Dark Form Controls
+  .form-control-dark,
+  .input-group-text.bg-dark {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: $border-color;
+    color: white;
+    @include transition(all 0.2s ease);
+    
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+    
+    &:focus {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-color: white;
+      color: white;
+      @include box-shadow(0 0 0 0.2rem rgba(255, 255, 255, 0.25));
+    }
+  }
+  
+  // Notes Container
+  .notes-container {
+    min-height: 500px;
+    max-height: calc(100vh - 250px);
+    overflow-y: auto;
+    @include scrollbar-light;
+  }
+  
+  .empty-state {
+    .empty-video {
+      width: 235px;
+      height: 235px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+  }
+  
+  .notes-list {
+    max-height: calc(100vh - 400px);
+    // overflow-y: auto;
+    // @include scrollbar-light;
+  }
+  
+  .note-card {
+    // @include transition(all 0.3s ease);
+    // animation: fadeInUp 0.4s ease-out;
+    border: 1px solid transparent;
+    
+    &:hover {
+      background-color: darken($secondary-color, 3%);
+      border-color: $border-color;
+      // transform: translateX(4px);
+    }
+  }
+  
+  // Management Card
+  .management-card {
+    @include box-shadow(0 4px 12px rgba(0, 0, 0, 0.08));
+    @include transition(all 0.3s ease);
+    
+    &:hover {
+      @include box-shadow(0 6px 20px rgba(0, 0, 0, 0.12));
+    }
+  }
+
+
+  
+  // Participants List
+  .participants-list {
+    max-height: calc(100vh - 600px);
+    overflow-y: auto;
+    @include scrollbar-light;
+    @media screen {
+      
+    }
+  }
+  
+  .participant-item {
+    @include transition(all 0.3s ease);
+    animation: slideInRight 0.3s ease-out;
+    animation-fill-mode: backwards;
+    
+    @for $i from 1 through 10 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{$i * 0.05}s;
+      }
+    }
+    
+    &:hover {
+      background-color: rgba($secondary-color, 0.5);
+      @include box-shadow(0 2px 8px rgba(0, 0, 0, 0.06));
+    }
+  }
+  
+  // Form Switch
+  .form-check-input {
+    width: 42px;
+    height: 24px;
+    cursor: pointer;
+    border: none;
+    background-color: lighten($border-color, 5%);
+    
+    &:checked {
+      background-color: #B7EB8F;
+      border: none !important;
+    }
+    
+    &:focus {
+      @include box-shadow(none);
+      border-color: none;
+    }
+  }
+
+  .form-switch .form-check-input:checked {
+    background-position: right center;
+--bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23389E0D'/%3e%3c/svg%3e") !important;
+}
+  .text-warning{
+    color: #876800 !important;
+  }
+  // Buttons
+  .btn {
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    @include transition(all 0.2s ease);
+    
+    &-dark {
+      background-color: $primary-color;
+      border-color: $primary-color;
+      
+      &:hover {
+        background-color: lighten($primary-color, 10%);
+        border-color: lighten($primary-color, 10%);
+        transform: translateY(-1px);
+      }
+    }
+    
+    &-outline-dark {
+      border: 1px solid $primary-color;
+      color: $primary-color;
+      
+      &:hover {
+        background-color: $primary-color;
+        border-color: $primary-color;
+        color: white;
+      }
+    }
+    
+    &-success {
+      background-color: $success-color;
+      border-color: $success-color;
+      color: $primary-color;
+      font-weight: 600;
+      
+      &:hover {
+        background-color: darken($success-color, 10%);
+        border-color: darken($success-color, 10%);
+        transform: translateY(-2px);
+        @include box-shadow(0 6px 20px rgba(darken($success-color, 20%), 0.3));
+      }
+    }
+  }
+  
+  // Nav Tabs
+  .nav-tabs {
+    .nav-link {
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: $text-secondary;
+      padding: 0.5rem 1rem;
+      background: transparent;
+      @include transition(all 0.2s ease);
+      
+      &.active {
+        color: $primary-color;
+        border-bottom-color: $primary-color;
+        font-weight: 700;
+      }
+      
+      &:hover:not(.active) {
+        color: $text-primary;
+      }
+      
+      .badge {
+        font-size: 11px;
+        padding: 0.25rem 0.5rem;
+      }
+    }
+  }
+  
+  // Dropdown Menu
+  .dropdown-menu {
+    border: 1px solid $border-color;
+    @include box-shadow(0 6px 20px rgba(0, 0, 0, 0.15));
+    border-radius: 8px;
+    padding: 0.5rem;
+    min-width: 125px;
+    
+    .dropdown-item {
+      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
+      font-size: 14px;
+      @include transition(all 0.2s ease);
+      
+      &:hover {
+        background-color: $secondary-color;
+      }
+      
+      i {
+        width: 20px;
+      }
+    }
+  }
+  
+  // Badges
+  .badge {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 0.35rem 0.65rem;
+    
+    &.bg-success-subtle {
+      background-color: lighten($success-color, 5%);
+      color: darken($success-color, 40%);
+    }
+  }
+  
+  // Responsive adjustments
+  @media (max-width: 991.98px) {
+    .dashboard-grid {
+      .row > div {
+        &:not(:last-child) {
+          margin-bottom: 1.5rem;
+        }
+      }
+    }
+    
+    .agenda-list,
+    .notes-container,
+    .participants-list {
+      max-height: 100%;
+    }
+    
+    .section-wrapper {
+      height: auto;
+    }
+  }
+  
+  @media (max-width: 767.98px) {
+    .dashboard-header {
+      h5 {
+        font-size: 14px;
+      }
+    }
+    
+    .section-tab h6 {
+      font-size: 12px;
+    }
+    
+    .btn {
+      font-size: 13px;
+      padding: 0.5rem 1rem;
+    }
+    
+    .agenda-content,
+    .management-card,
+    .note-card,
+    .participant-item {
+      padding: 0.75rem !important;
+    }
+    
+    .empty-state {
+      .empty-video {
+        width: 180px;
+        height: 180px;
+      }
+    }
+    
+    .nav-tabs {
+      .nav-link {
+        padding: 0.5rem 0.75rem;
+        font-size: 12px;
+        
+        .badge {
+          font-size: 10px;
+        }
+      }
+    }
+  }
+  
+  @media (max-width: 575.98px) {
+    .dashboard-grid {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    
+    .management-card {
+      .display-5 {
+        font-size: 2rem;
+      }
+    }
+  }
+  
+  // Animations
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 2px 8px rgba($primary-color, 0.3);
+    }
+    50% {
+      box-shadow: 0 4px 16px rgba($primary-color, 0.6);
+    }
+  }
+  
+  // Print styles
+  @media print {
+    .btn,
+    .form-check,
+    .dropdown,
+    .section-tab hr {
+      display: none !important;
+    }
+    
+    .agenda-content,
+    .management-card,
+    .note-card,
+    .participant-item {
+      border: 1px solid #000 !important;
+      @include box-shadow(none !important);
+      page-break-inside: avoid;
+    }
+    
+    .notes-container,
+    .agenda-list,
+    .participants-list {
+      max-height: none !important;
+      overflow: visible !important;
+    }
+  }
+  
+  // // Accessibility
+  // .btn:focus,
+  // .nav-link:focus,
+  // .dropdown-item:focus,
+  // .form-check-input:focus {
+  //   outline: 2px solid $primary-color;
+  //   outline-offset: 2px;
+  // }
+  
+  // Loading states
+  .loading {
+    pointer-events: none;
+    opacity: 0.6;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 24px;
+      height: 24px;
+      margin: -12px 0 0 -12px;
+      border: 3px solid $primary-color;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+  }
+  
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  // Shimmer effect for cards
+  .agenda-content,
+  .management-card,
+  .note-card {
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+      );
+      @include transition(left 0.6s ease);
+      pointer-events: none;
+    }
+    
+    &:hover::before {
+      left: 100%;
+    }
+  }
+  /* Remove the default date icon for Chrome, Edge, etc */
+.no-date-icon::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  display: none;
+}
+
+/* Remove spin buttons and extra padding on date input */
+.no-date-icon {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+}
+
+/* Make entire group clickable */
+.date-wrapper {
+  cursor: pointer;
+}
+
+  // Timer pulse
+  .text-danger {
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+}
+
+// Smooth scrolling
+html {
+  scroll-behavior: smooth;
+}

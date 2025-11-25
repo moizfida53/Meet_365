@@ -1,0 +1,159 @@
+{
+  "NAV": {
+    "HOME": "Home",
+    "SETTINGS": "Settings",
+    "SCHEDULE": "Schedule",
+    "ALL_MEETINGS": "All Meetings",
+    "NEW_MEETING": "New Meeting",
+    "MEET_365": "Meet 365",
+    "SMART_MEETING_MANAGEMENT": "Smart Meeting Management"
+  },
+  "DASHBOARD": {
+    "SAMPLE_TITLE": "Internal Delegations Discussion With CEO",
+    "MEETING_TITLE": "Internal Delegations Discussion With CEO",
+    "OCTOBER_2025_MEETINGS": "October 2025 Meetings",
+    "WEEK_RANGE": "From 26 to 01",
+
+    "LOCATION": {
+      "ZOOM_LINK": "Zoom Link",
+      "ROOM_5A": "Room 5A"
+    },
+
+    "DAYS": {
+      "SUN": "SUN",
+      "MON": "MON",
+      "TUE": "TUE",
+      "WED": "WED",
+      "THU": "THU",
+      "FRI": "FRI",
+      "SAT": "SAT"
+    },
+
+    "WEEK": "week",
+    "TYPE": {
+      "ONLINE": "Online",
+      "OFFLINE": "Offline",
+      "ALL_MEETINGS": "All Meetings"
+    },
+
+    "TEXT": {
+      "TIME": "Time",
+      "LOCATION": "Location",
+      "NO_MEETINGS": "No meetings available",
+      "SEARCH_PLACEHOLDER": "Search meetings..."
+    }
+  },
+
+  "BUTTON": {
+    "GO": "GO",
+    "NEXT": "Next",
+    "BACK": "Back",
+    "SAVE_AS_DRAFT": "Save as Draft",
+    "ADD_AGENDA_ITEM": "Add Agenda Item",
+    "ADD_PARTICIPANT": "Add Participant",
+    "CREATE_MEETING": "Create Meeting & Send Invitations",
+    "CREATE_MEETING-SM": "Create Meeting",
+    "BROWSE":"Browse",
+    "CANCEL_MEETING":"Cancel Meeting",
+    "POSTPONE_MEETING":"Postpone Meeting"
+
+  },
+
+  "MEETING_FORM": {
+    "STEPS": {
+      "MEETING_DETAILS": "Meeting Details",
+      "AGENDA_ITEMS": "Agenda Items",
+      "INVITATION_MESSAGE": "Invitation Message"
+    },
+    "TITLE": "Meeting Details",
+    "INFO": "Define meeting type, date and general information.",
+    "TOPIC_LABEL": "Meeting Topic",
+    "TOPIC_PLACEHOLDER": "Enter Meeting Topic...",
+    "DATE_LABEL": "Meeting Date",
+    "START_TIME": "Start Time",
+    "END_TIME": "End Time",
+    "LEVEL": "Meeting Level",
+    "PRIVATE": "Private",
+    "TYPE": "Meeting Type",
+    "FACE_TO_FACE": "Face to Face",
+    "BUILDING": "Building",
+    "CHOOSE_LOCATION": "Choose Meeting Location",
+    "ROOM": "Meeting Room",
+    "CHOOSE_ROOM": "Choose Meeting Room",
+    "COFFEE_TEA": "Coffee & Tea",
+    "RECEPTIONIST": "Receptionist",
+    "VALET": "Valet Parking",
+    "NOTIFY_IT": "Notify IT Department"
+  },
+
+  "AGENDA": {
+    "TITLE": "Agenda Items",
+    "SUBTITLE": "Define what is being discussed during this meeting.",
+
+    "ITEM_LABEL": "Item",
+
+    "AGENDA_TITLE_LABEL": "Agenda Item Title",
+    "AGENDA_TITLE_PLACEHOLDER": "Enter Title...",
+
+    "AGENDA_DESCRIPTION_LABEL": "Agenda Item Description",
+    "AGENDA_DESCRIPTION_PLACEHOLDER": "Enter Description...",
+
+    "DURATION_LABEL": "Estimated Duration",
+    "DURATION_MINUTES": "Minutes",
+
+    "PRESENTER_LABEL": "Presenter",
+    "PRESENTER_PLACEHOLDER": "Enter Presenter Name..."
+  },
+
+  "INVITATION_MESSAGE": {
+    "TITLE": "Invitation Message",
+    "DESCRIPTION": "Tell meeting participants more about this meeting",
+    "FIELDS": {
+      "MESSAGE": "Message",
+      "MESSAGE_PLACEHOLDER": "Meeting Details...",
+      "ATTACHMENT": "Attachment (Optional)",
+      "NO_FILE": "No File Chosen.",
+      "INVITE_PARTICIPANTS": "Invite Participants",
+      "INVITE_DESCRIPTION": "Define Meeting Participants and send them an invitation to the meeting",
+      "PARTICIPANT": "Participant",
+      "PARTICIPANT_NAME": "Participant Name",
+      "PARTICIPANT_VALUE": "@Islam Maher",
+      "PARTICIPANT_PLACEHOLDER": "Enter Name",
+      "INVITATION_METHOD": "Invitation Method",
+      "EMAIL": "Email",
+      "EMAIL_ADDRESS": "Email Address",
+      "EMAIL_PLACEHOLDER": "Enter Email Address...",
+      "MOBILE_NUMBER": "Mobile Number",
+      "MOBILE_PLACEHOLDER": "Enter Mobile Number...",
+      "WHATSAPP_NUMBER": "WhatsApp Number",
+      "WHATSAPP_PLACEHOLDER": "Enter WhatsApp Number...",
+      "CONTACT": "Contact",
+      "CONTACT_PLACEHOLDER": "Enter Contact..."
+    }
+  },
+    "MEETING_PLANNED": {
+    "ALL_MEETINGS": "All Meetings",
+    "MEETING_DETAILS": "Meeting Details",
+    "MEETING_TITLE": "Internal Delegations Discussion With CEO",
+    "MEETING_INFO": "Date, Status and Type.",
+    "MEETING_DATE": "Meeting Date",
+    "MEETING_TIME": "Meeting Time",
+    "MEETING_TYPE_FACE_TO_FACE": "Face to Face Meeting",
+    "MEETING_ROOM": "Room 5A",
+    "MEETING_CODE": "Meeting Code",
+    "MEETING_DASHBOARD": "Meeting Dashboard",
+    "STATUS": "Status",
+    "PLANNED": "Planned",
+    "PARTICIPANTS_LIST": "Participants List",
+    "PARTICIPANTS_INFO": "View and manage invited participants",
+    "RSVPED": "RSVPed",
+    "PENDING": "Pending",
+    "DECLINED": "Declined",
+    "TABLE": {
+      "NAME": "Name",
+      "STATUS": "Status",
+      "CONTACT_DETAILS": "Contact Details",
+      "ACTIONS": "Actions"
+    }
+  }
+}

@@ -1,0 +1,198 @@
+<div class="meeting-documents-container">
+  <!-- Empty State Section -->
+  <div *ngIf="recipients.length === 0" class="empty-state-wrapper">
+    <div class="empty-state-card">
+      <div class="empty-state-content">
+        <h2 class="empty-state-title">Share Meeting Report with participants</h2>
+        <p class="empty-state-description">
+          You haven't shared Meeting Documents with anyone yet.
+        </p>
+      </div>
+      <button 
+        class="btn btn-dark btn-share-primary" 
+        (click)="openShareModal()"
+        [disabled]="isSubmitting">
+        <svg class="btn-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M3.5 14.5L11 21l8-14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="btn-text">Share</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Recipients List Section -->
+  <div *ngIf="recipients.length > 0" class="recipients-section">
+    <div class="recipients-header">
+      <h2 class="recipients-title">Share Meeting Documents with participants</h2>
+      <p class="recipients-subtitle">You've shared the meeting report with the following people.</p>
+    </div>
+
+    <!-- Table Container with Bootstrap -->
+    <div class="table-responsive recipients-table-wrapper">
+      <table class="table table-hover recipients-table">
+        <thead class="table-light">
+          <tr>
+            <th scope="col" class="col-recipient-name">Recipient Name</th>
+            <th scope="col" class="col-contact-details">Contact Details</th>
+            <th scope="col" class="col-sharing-method">Sharing Via</th>
+            <th scope="col" class="col-action">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let recipient of recipients; trackBy: trackByIndex" class="recipient-row">
+            <td class="col-recipient-name">
+              <span class="recipient-name-text">{{ recipient.name }}</span>
+            </td>
+            <td class="col-contact-details">
+              <span class="recipient-contact">{{ recipient.contact }}</span>
+            </td>
+            <td class="col-sharing-method">
+              <span class="badge" [ngClass]="recipient.sharingVia === 'email' ? 'badge-info' : 'badge-warning'">
+                {{ recipient.sharingVia | uppercase }}
+              </span>
+            </td>
+            <td class="col-action">
+              <button 
+                class="btn btn-sm btn-outline-danger"
+                (click)="deleteRecipient(recipient.id)"
+                title="Delete recipient">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M2 4h12M6.5 7v5M9.5 7v5M3 4l1 10c0 .5.5 1 1 1h6c.5 0 1-.5 1-1l1-10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Add Another Recipient Button -->
+    <div class="add-recipient-section">
+      <button 
+        class="btn btn-success btn-share-secondary"
+        (click)="openShareModal()"
+        [disabled]="isSubmitting">
+        <svg class="btn-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="white" stroke-width="2"/>
+          <path d="M12 8v8M8 12h8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="btn-text">Add Recipient</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Share Modal Template -->
+<ng-template #shareModal let-modal>
+  <div class="modal-backdrop-custom" *ngIf="isModalOpen" (click)="onBackdropClick()">
+    <div class="modal-dialog-custom" (click)="$event.stopPropagation()">
+      <h5 class="modal-title">Share Meeting Documents</h5>
+      <button type="button" class="btn-close" (click)="onCancel()"></button>
+
+      <div class="modal-body">
+        <p class="modal-description">
+          Share meeting recording link and minutes of meeting with relevant people.
+        </p>
+
+        <form [formGroup]="shareForm" class="share-form">
+          <div formArrayName="recipients">
+            <div 
+              *ngFor="let recipientGroup of getRecipientsFormArray().controls; let i = index"
+              [formGroupName]="i"
+              class="recipient-form-group">
+              
+              <div class="form-row">
+                <!-- Recipient Name -->
+                <div class="form-group col-md-6">
+                  <label for="name-{{ i }}" class="form-label">Recipient Name</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    [class.is-invalid]="shareForm.get('recipients')?.get([i, 'name'])?.invalid && shareForm.get('recipients')?.get([i, 'name'])?.touched"
+                    id="name-{{ i }}"
+                    placeholder="Enter recipient name"
+                    formControlName="name">
+                  <div class="invalid-feedback d-block" 
+                    *ngIf="shareForm.get('recipients')?.get([i, 'name'])?.invalid && shareForm.get('recipients')?.get([i, 'name'])?.touched">
+                    <small *ngIf="shareForm.get('recipients')?.get([i, 'name'])?.errors?.['required']">Name is required</small>
+                    <small *ngIf="shareForm.get('recipients')?.get([i, 'name'])?.errors?.['minlength']">Name must be at least 2 characters</small>
+                  </div>
+                </div>
+
+                <!-- Sharing Via Dropdown -->
+                <div class="form-group col-md-6">
+                  <label for="sharingVia-{{ i }}" class="form-label">Sharing Via</label>
+                  <select
+                    class="form-select"
+                    id="sharingVia-{{ i }}"
+                    formControlName="sharingVia"
+                    (change)="onSharingViaChange(i)">
+                    <option value="email">Email</option>
+                    <option value="sms">SMS</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Contact Details -->
+              <div class="form-group">
+                <label for="contact-{{ i }}" class="form-label">
+                  {{ shareForm.get('recipients')?.get([i, 'sharingVia'])?.value === 'email' ? 'Email Address' : 'Phone Number' }}
+                </label>
+                <input
+                  [type]="shareForm.get('recipients')?.get([i, 'sharingVia'])?.value === 'email' ? 'email' : 'tel'"
+                  class="form-control"
+                  [class.is-invalid]="shareForm.get('recipients')?.get([i, 'contact'])?.invalid && shareForm.get('recipients')?.get([i, 'contact'])?.touched"
+                  id="contact-{{ i }}"
+                  [placeholder]="getContactPlaceholder(shareForm.get('recipients')?.get([i, 'sharingVia'])?.value || 'email')"
+                  formControlName="contact">
+                  <div class="invalid-feedback d-block"
+                    *ngIf="shareForm.get('recipients')?.get([i, 'contact'])?.invalid && shareForm.get('recipients')?.get([i, 'contact'])?.touched">
+                    <small *ngIf="shareForm.get('recipients')?.get([i, 'contact'])?.errors?.['required']">Contact is required</small>
+                    <small *ngIf="shareForm.get('recipients')?.get([i, 'contact'])?.errors?.['invalidEmail']">Please enter a valid email address</small>
+                    <small *ngIf="shareForm.get('recipients')?.get([i, 'contact'])?.errors?.['invalidPhone']">Please enter a valid phone number</small>
+                  </div>
+                </div>
+
+              <!-- Remove Recipient Button -->
+              <div class="form-group" *ngIf="getRecipientsFormArray().length > 1">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger"
+                  (click)="removeRecipient(i)">
+                  Remove Recipient
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add Another Recipient in Modal -->
+          <button
+            type="button"
+            class="btn btn-outline-secondary btn-sm w-100 mt-3"
+            (click)="addRecipient()">
+            + Add Another Recipient
+          </button>
+        </form>
+      </div>
+
+      <div class="modal-footer border-top">
+        <button type="button" class="btn btn-outline-secondary" (click)="onCancel()" [disabled]="isSubmitting">
+          Cancel
+        </button>
+        <button 
+          type="button" 
+          class="btn btn-dark" 
+          (click)="onShareConfirm()"
+          [disabled]="!shareForm.valid || isSubmitting">
+          <span *ngIf="!isSubmitting">Share</span>
+          <span *ngIf="isSubmitting">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Sharing...
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-template>

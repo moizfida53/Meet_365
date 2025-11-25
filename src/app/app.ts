@@ -1,12 +1,19 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
+import { Dashboard } from "./dashboard/dashboard";
+import { LoginComponent } from "../login/login";
+import { Navbar } from "../navbar/navbar";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Navbar],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('meet365_UI');
+    constructor(public router: Router) {}
+
+  showNavbar() {
+    return this.router.url !== '/';
+  }
 }

@@ -1,0 +1,474 @@
+// Variables
+$primary-dark: rgba(0, 0, 0, 0.88);
+$secondary-dark: rgba(0, 0, 0, 0.65);
+$tertiary-dark: rgba(0, 0, 0, 0.45);
+$border-color: #d9d9d9;
+$light-bg: #f7f7f8;
+$success-bg: #D9F7BE;
+$spacing-base: 1rem;
+$spacing-lg: 2rem;
+$transition-speed: 0.3s;
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin card-base {
+  border-radius: 0.5rem;
+  padding: $spacing-base;
+  height: 100%;
+}
+
+@mixin text-truncate-custom {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Responsive breakpoints mixin
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'xs' {
+    @media (max-width: 575.98px) { @content; }
+  } @else if $breakpoint == 'sm' {
+    @media (min-width: 576px) and (max-width: 767.98px) { @content; }
+  } @else if $breakpoint == 'md' {
+    @media (min-width: 768px) and (max-width: 991.98px) { @content; }
+  } @else if $breakpoint == 'lg' {
+    @media (min-width: 992px) and (max-width: 1199.98px) { @content; }
+  } @else if $breakpoint == 'xl' {
+    @media (min-width: 1200px) { @content; }
+  }
+}
+
+// Main Container
+.meeting-details-container {
+  background-color: white;
+  min-height: 100vh;
+  padding: 1.5rem 0;
+
+  @include respond-to('xs') {
+    padding: 1rem 0;
+  }
+
+  .main-content {
+    padding: 0 3rem;
+
+    @include respond-to('lg') {
+      padding: 0 2rem;
+    }
+
+    @include respond-to('md') {
+      padding: 0 1.5rem;
+    }
+
+    @include respond-to('xs') {
+      padding: 0 1rem;
+    }
+  }
+}
+
+// Header Section
+.meeting-header {
+  margin-bottom: $spacing-lg;
+
+  .breadcrumb-nav {
+    margin-bottom: 1rem;
+
+    .breadcrumb {
+      margin-bottom: 0;
+      padding: 0;
+      background-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+
+      .breadcrumb-item {
+        display: flex;
+        align-items: center;
+        font-size: 0.875rem;
+
+        &.active {
+          opacity: 0.5;
+          color: $primary-dark;
+        }
+
+        .breadcrumb-link {
+          text-decoration: underline;
+          color: $primary-dark;
+          opacity: 0.75;
+          transition: opacity $transition-speed;
+
+          &:hover {
+            opacity: 1;
+          }
+        }
+
+        &.breadcrumb-arrow {
+          padding: 0;
+        }
+
+        & + .breadcrumb-item::before {
+          display: none;
+        }
+      }
+    }
+  }
+
+  .meeting-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $primary-dark;
+    text-transform: capitalize;
+    margin: 0;
+    line-height: 1.4;
+
+    @include respond-to('xs') {
+      font-size: 1.125rem;
+    }
+  }
+}
+
+// Meeting Details Section
+.meeting-details-section {
+  margin-bottom: $spacing-lg;
+
+  .section-header {
+    margin-bottom: 1.5rem;
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: $primary-dark;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.875rem;
+      color: $secondary-dark;
+      margin: 0;
+    }
+  }
+
+  .info-cards-grid {
+    margin-bottom: 2rem;
+  }
+
+  .info-card {
+    @include card-base;
+    background-color: $light-bg;
+    transition: transform $transition-speed, box-shadow $transition-speed;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    &.status-card {
+      border: none;
+      background-color: $success-bg !important;
+    }
+
+    .card-icon-wrapper {
+      border: 1px solid $border-color;
+      border-radius: 0.375rem;
+      width: 2rem;
+      height: 2rem;
+      @include flex-center;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-label {
+      font-size: 0.875rem;
+      color: $tertiary-dark;
+      margin-bottom: 0.25rem;
+
+      &.status-label {
+        opacity: 0.7;
+        color: $primary-dark;
+      }
+    }
+
+    .card-value {
+      font-size: 0.875rem;
+      color: $primary-dark;
+      margin: 0;
+      font-weight: 500;
+    }
+  }
+}
+
+// Collapsible Sections
+.collapsible-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: $spacing-lg;
+
+  .collapsible-card {
+    border: 1px solid $border-color;
+    border-radius: 0.5rem;
+    padding: 2rem;
+    cursor: pointer;
+    transition: all $transition-speed;
+
+    @include respond-to('xs') {
+      padding: 1.5rem;
+    }
+
+    &:hover {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .collapsible-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .collapsible-title {
+        font-size: 1rem;
+        font-weight: 700;
+        opacity: 0.75;
+        margin: 0;
+      }
+
+      .collapsible-toggle {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: 0.875rem;
+
+        svg {
+          transition: transform $transition-speed;
+
+          &.rotated {
+            transform: rotate(180deg);
+          }
+        }
+      }
+    }
+
+    .collapsible-content {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid $border-color;
+      animation: slideDown $transition-speed ease-out;
+    }
+  }
+}
+
+// Meeting Report Section
+.meeting-report-section {
+  margin-bottom: $spacing-lg;
+
+  .report-card {
+    border: 1px solid $border-color;
+    border-radius: 0.5rem;
+    padding: 2rem;
+
+    @include respond-to('xs') {
+      padding: 1.5rem;
+    }
+
+    .report-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+
+      .report-info {
+        flex: 1;
+        min-width: 250px;
+
+        .report-title {
+          font-size: 1rem;
+          font-weight: 700;
+          color: $primary-dark;
+          margin-bottom: 0.25rem;
+        }
+
+        .report-subtitle {
+          font-size: 0.875rem;
+          color: $secondary-dark;
+          margin: 0;
+        }
+      }
+
+      .btn-modify {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        min-width: 210px;
+        transition: all $transition-speed;
+
+        &:hover {
+          background-color: #28282b;
+          color: white;
+
+          svg path {
+            stroke: white;
+          }
+        }
+      }
+    }
+
+    .divider {
+      margin: 1.5rem 0;
+      border-top: 1px solid $border-color;
+    }
+
+    .link-card {
+      @include card-base;
+      background-color: $light-bg;
+      transition: transform $transition-speed;
+
+      &:hover {
+        transform: translateY(-2px);
+      }
+
+      .link-icon {
+        margin-bottom: 1rem;
+        overflow: visible;
+      }
+
+      .link-label {
+        font-size: 0.875rem;
+        color: $tertiary-dark;
+        margin-bottom: 0.5rem;
+      }
+
+      .link-content {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        @include respond-to('xs') {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.75rem;
+        }
+
+        .link-url {
+          @include text-truncate-custom;
+          font-size: 0.875rem;
+          color: $primary-dark;
+          margin: 0;
+          flex: 1;
+          max-width: 335px;
+
+          @include respond-to('xs') {
+            max-width: 100%;
+          }
+        }
+
+        .btn-copy {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          background: none;
+          border: none;
+          padding: 0;
+          cursor: pointer;
+          color: $primary-dark;
+          font-size: 0.875rem;
+          transition: opacity $transition-speed;
+          white-space: nowrap;
+
+          &:hover {
+            opacity: 0.7;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Share Section
+.share-section {
+  .share-card {
+    background-color: $light-bg;
+    border-radius: 0.5rem;
+    padding: 2rem;
+
+    @include respond-to('xs') {
+      padding: 1.5rem;
+    }
+
+    .share-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+
+      .share-info {
+        flex: 1;
+        min-width: 250px;
+
+        .share-title {
+          font-size: 1rem;
+          font-weight: 700;
+          color: $primary-dark;
+          margin-bottom: 0.25rem;
+        }
+
+        .share-subtitle {
+          font-size: 0.875rem;
+          color: $secondary-dark;
+          margin: 0;
+        }
+      }
+
+      .btn-share {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding:  1rem;
+        min-width: 210px;
+        background-color: #28282b;
+        border: none;
+        transition: transform $transition-speed, box-shadow $transition-speed;
+
+        @include respond-to('xs') {
+          width: 100%;
+          justify-content: center;
+        }
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+      }
+    }
+  }
+}
+
+// Animations
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Utility Classes Enhancement
+.text-muted {
+  color: $secondary-dark !important;
+}
+
+// Responsive Font Scaling
+@include respond-to('xs') {
+  body {
+    font-size: 14px;
+  }
+}

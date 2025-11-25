@@ -1,0 +1,480 @@
+<div class="meeting-dashboard-wrapper bg-white">
+  <!-- Header -->
+  <div class="dashboard-header bg-white px-4 py-3 text-center mb-4">
+    <h5 class="fw-bold fs-4 mb-0">{{ meetingTitle }}</h5>
+  </div>
+
+  <!-- Main Content Grid -->
+  <div class="dashboard-grid container-fluid px-4 py-4">
+    <div class="row g-4">
+      <!-- Left Column - Agenda Items -->
+      <div class="col-12 col-lg-3">
+        <div class="section-wrapper">
+          <!-- Tab Header -->
+          <div class="section-tab d-flex align-items-center gap-3 mb-3">
+            <h6 class="fw-bold mb-0 text-uppercase small">Agenda Items</h6>
+            <hr class="flex-grow-1" />
+          </div>
+
+          <!-- Agenda List -->
+          <div class="agenda-list">
+            @for (item of agendaItems; track item.id) {
+            <div
+              class="agenda-item mb-3"
+              [class.agenda-ongoing]="item.status === 'Ongoing'"
+              [class.agenda-completed]="item.status === 'Completed'"
+              [class.agenda-postponed]="item.status === 'Postponed'"
+            >
+              <!-- Not Started State -->
+              @if (item.status === 'Not Started') {
+              <div class="agenda-content bg-light rounded-3 p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                  <span class="fw-medium">{{ item.title }}</span>
+                  <button
+                    class="btn btn-sm btn-link p-0 text-decoration-none d-flex align-items-center gap-1"
+                    (click)="startAgendaItem(item.id)"
+                  >
+                    <span class="small">Start</span>
+                    <i class="bi bi-arrow-down-circle"></i>
+                  </button>
+                </div>
+              </div>
+              }
+
+              <!-- Ongoing State -->
+              @if (item.status === 'Ongoing') {
+              <div class="agenda-content bg-dark text-white rounded-3 p-3">
+                <div class="d-flex flex-column gap-3">
+                  <!-- Header with Timer and Menu -->
+                  <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                      <div class="fw-medium">{{ item.title }}</div>
+                      <div class="small">{{ formatTime(activeAgendaDuration) }}</div>
+                    </div>
+                    <div class="dropdown position-relative">
+                      <button
+                        class="btn btn-light btn-sm d-flex align-items-center gap-2"
+                        (click)="toggleStatusMenu()"
+                      >
+                        <span class="small">Set Status</span>
+                        <i class="bi bi-chevron-down"></i>
+                      </button>
+                      @if (showStatusMenu) {
+                      <div class="dropdown-menu show position-absolute top-100 mt-1 shadow">
+                        <button
+                          class="dropdown-item"
+                          (click)="postponeAgendaItem(item.id); toggleStatusMenu()"
+                        >
+                          <i class="bi bi-three-dots me-2"></i>
+                          Postpone
+                        </button>
+                        <button
+                          class="dropdown-item"
+                          (click)="completeAgendaItem(item.id); toggleStatusMenu()"
+                        >
+                          <i class="bi bi-check-circle me-2"></i>
+                          Complete
+                        </button>
+                      </div>
+                      }
+                    </div>
+                  </div>
+
+                  <!-- Note Type Selector -->
+                  <div class="note-type-selector">
+                    <label class="small fw-bold text-uppercase mb-2">Take a Note</label>
+                    <div class="d-flex gap-4">
+                      <button
+                        class="btn-note-type"
+                        [class.active]="currentNoteType === 'MOM'"
+                        (click)="selectNoteType('MOM')"
+                      >
+                        <i
+                          class="bi"
+                          [class.bi-circle]="currentNoteType !== 'MOM'"
+                          [class.bi-circle-fill]="currentNoteType === 'MOM'"
+                        ></i>
+                        <span class="small">MOM</span>
+                      </button>
+                      <button
+                        class="btn-note-type"
+                        [class.active]="currentNoteType === 'ActionItem'"
+                        (click)="selectNoteType('ActionItem')"
+                      >
+                        <i
+                          class="bi"
+                          [class.bi-circle]="currentNoteType !== 'ActionItem'"
+                          [class.bi-circle-fill]="currentNoteType === 'ActionItem'"
+                        ></i>
+                        <span class="small">Action Item</span>
+                      </button>
+                    </div>
+                  </div>
+                  <!-- Action Item Form -->
+                  @if (currentNoteType === 'ActionItem') {
+                  <div class="note-form">
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold text-uppercase">Action Title</label>
+                      <input
+                        type="text"
+                        class="form-control form-control-dark"
+                        placeholder="Enter Action Item Title..."
+                        [(ngModel)]="actionItemForm.title"
+                      />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold text-uppercase">Action Details</label>
+                      <textarea
+                        class="form-control form-control-dark"
+                        rows="3"
+                        placeholder="Enter Action Item Details..."
+                        [(ngModel)]="actionItemForm.description"
+                      ></textarea>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold text-uppercase"
+                        >Associated Members</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control form-control-dark"
+                        placeholder="Enter names separated by a ','"
+                        [(ngModel)]="actionItemForm.associatedMembers"
+                      />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold text-uppercase"
+                        >Due Date (Optional)</label
+                      >
+
+                      <div class="input-group date-wrapper" (click)="openDatePicker()">
+                        <input
+                          #dateInput
+                          type="date"
+                          class="form-control form-control-dark no-date-icon"
+                          [(ngModel)]="actionItemForm.dueDate"
+                        />
+
+                        <span class="input-group-text bg-dark border-secondary">
+                          <i class="bi bi-calendar3 text-white"></i>
+                        </span>
+                      </div>
+                    </div>
+
+                    <button class="btn btn-success w-100 shadow-sm" (click)="addActionItem()">
+                      Confirm Action Item
+                    </button>
+                  </div>
+                  }
+
+                  <!-- MOM Form -->
+                  @if (currentNoteType === 'MOM') {
+                  <div class="note-form">
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold text-uppercase">MOM Title</label>
+                      <input
+                        type="text"
+                        class="form-control form-control-dark"
+                        placeholder="Enter MOM Title..."
+                        [(ngModel)]="momForm.title"
+                      />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold text-uppercase">MOM Details</label>
+                      <textarea
+                        class="form-control form-control-dark"
+                        rows="3"
+                        placeholder="Enter MOM Details..."
+                        [(ngModel)]="momForm.description"
+                      ></textarea>
+                    </div>
+                    <button class="btn btn-success w-100 shadow-sm" (click)="addMOM()">
+                      Confirm MOM
+                    </button>
+                  </div>
+                  }
+                </div>
+              </div>
+              }
+
+              <!-- Completed/Postponed State -->
+              @if (item.status === 'Completed' || item.status === 'Postponed') {
+              <div class="agenda-content bg-light rounded-3 p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                  <span class="fw-medium">{{ item.title }}</span>
+                  <span class="small" [ngClass]="getAgendaStatusColor(item.status)">
+                    {{ item.status }}
+                  </span>
+                </div>
+              </div>
+              }
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Column - Notes & Actions -->
+      <div class="col-12 col-lg-6">
+        <div class="section-wrapper">
+          <!-- Tab Header -->
+          <div class="section-tab d-flex align-items-center gap-3 mb-3">
+            <h6 class="fw-bold mb-0 text-uppercase small">Notes & Actions</h6>
+            <hr class="flex-grow-1" />
+          </div>
+
+          <!-- Notes Container -->
+          <div class="notes-container border rounded-3 p-4">
+            <!-- Empty State -->
+            @if (notes.length === 0) {
+            <div class="empty-state text-center py-5">
+              <div class="mb-4">
+                <video autoplay loop muted playsinline class="empty-video">
+                  <source src="taking-notes.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <h6 class="fw-bold mb-2">Meeting Notes Goes Here!</h6>
+              <p class="text-muted small">
+                Start a meeting agenda from the list on the left. Any notes or action items you take
+                will appear here throughout the entire meeting so you can always be on top of
+                things.
+              </p>
+            </div>
+            }
+
+            <!-- Notes List -->
+            @if (notes.length > 0) {
+            <div>
+              <!-- Tabs -->
+              <ul class="nav nav-tabs border-bottom mb-4">
+                <li class="nav-item">
+                  <button
+                    class="nav-link position-relative"
+                    [class.active]="activeTab === 'actionItems'"
+                    (click)="activeTab = 'actionItems'"
+                  >
+                    <span class="fw-bold text-uppercase small">Action Items</span>
+                    <span class="badge rounded-pill bg-dark ms-2">{{ actionItemCount }}</span>
+                  </button>
+                </li>
+                <li class="nav-item">
+                  <button
+                    class="nav-link"
+                    [class.active]="activeTab === 'mom'"
+                    (click)="activeTab = 'mom'"
+                  >
+                    <span class="text-uppercase small">Minutes of Meeting</span>
+                    <span class="badge rounded-pill bg-secondary ms-2">{{ momCount }}</span>
+                  </button>
+                </li>
+              </ul>
+
+              <!-- Action Items Tab -->
+              @if (activeTab === 'actionItems') {
+              <div class="notes-list">
+                @for (note of actionItemNotes; track note.id) {
+                <div class="note-card bg-light rounded-3 p-3 mb-3">
+                  <div class="d-flex align-items-start justify-content-between mb-2">
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="small text-muted">{{ note.agendaTitle }}</span>
+                      <i class="bi bi-circle-fill text-success" style="font-size: 6px"></i>
+                      <span class="small text-success">Action Item</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="small text-muted">{{ note.timestamp }}</span>
+                      <button
+                        class="btn btn-sm btn-link p-0 text-danger"
+                        (click)="deleteNote(note.id)"
+                      >
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <h6 class="fw-bold mb-2">{{ note.title }}</h6>
+                  <p class="text-muted small mb-2">{{ note.description }}</p>
+                  @if (note.associatedMembers && note.associatedMembers.length > 0) {
+                  <div class="d-flex flex-wrap gap-2">
+                    @for (member of note.associatedMembers; track member) {
+                    <span class="badge bg-success-subtle text-success">
+                      {{ member }}
+                    </span>
+                    }
+                  </div>
+                  }
+                </div>
+                }
+              </div>
+              }
+
+              <!-- MOM Tab -->
+              @if (activeTab === 'mom') {
+              <div class="notes-list">
+                @for (note of momNotes; track note.id) {
+                <div class="note-card bg-light rounded-3 p-3 mb-3">
+                  <div class="d-flex align-items-start justify-content-between mb-2">
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="small text-muted">{{ note.agendaTitle }}</span>
+                      <i class="bi bi-circle-fill text-primary" style="font-size: 6px"></i>
+                      <span class="small text-primary">MOM</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="small text-muted">{{ note.timestamp }}</span>
+                      <button
+                        class="btn btn-sm btn-link p-0 text-danger"
+                        (click)="deleteNote(note.id)"
+                      >
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <h6 class="fw-bold mb-2">{{ note.title }}</h6>
+                  <p class="text-muted small mb-0">{{ note.description }}</p>
+                </div>
+                }
+              </div>
+              }
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column - Management & Participants -->
+      <div class="col-12 col-lg-3">
+        <!-- Management Section -->
+        <div class="section-wrapper mb-4">
+          <!-- Tab Header -->
+          <div class="section-tab d-flex align-items-center gap-3 mb-3">
+            <h6 class="fw-bold mb-0 text-uppercase small">Management</h6>
+            <hr class="flex-grow-1" />
+          </div>
+
+          <!-- Timer & Controls -->
+          <div
+            class="management-card bg-light rounded-3 p-4"
+            [class.bg-yellow]="meetingStatus === 'Paused'"
+          >
+            <!-- Meeting Status -->
+            <div class="text-center mb-3">
+              <h2 class="display-5 fw-bold mb-2">{{ formatTime(meetingElapsedTime) }}</h2>
+              <div class="d-flex align-items-center justify-content-center gap-2">
+                <i
+                  class="bi"
+                  [class.bi-circle-fill]="meetingStatus === 'Not Started'"
+                  [class.text-dark]="meetingStatus === 'Not Started'"
+                  [class.bi-record-circle-fill]="meetingStatus === 'Running'"
+                  [class.text-danger]="meetingStatus === 'Running'"
+                  [class.bi-pause-circle-fill]="meetingStatus === 'Paused'"
+                  [class.text-warning]="meetingStatus === 'Paused'"
+                ></i>
+                <span
+                  class="small"
+                  [class.text-dark]="meetingStatus === 'Not Started'"
+                  [class.text-danger]="meetingStatus === 'Running'"
+                  [class.text-warning]="meetingStatus === 'Paused'"
+                >
+                  @switch (meetingStatus) { @case ('Not Started') {
+                  <span>Meeting Hasn't Started Yet</span>
+                  } @case ('Running') {
+                  <span>Meeting Running...</span>
+                  } @case ('Paused') {
+                  <span>Meeting Paused</span>
+                  } @case ('Ended') {
+                  <span>Meeting Ended</span>
+                  } }
+                </span>
+              </div>
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="d-flex gap-2 mb-3">
+              @if (meetingStatus === 'Not Started') {
+              <button
+                class="btn btn-dark flex-fill d-flex align-items-center justify-content-center p-0"
+                (click)="startMeeting()"
+              >
+                <i class="bi bi-play-fill me-1 fs-2"></i>
+                Start Meeting
+              </button>
+              } @if (meetingStatus === 'Running') {
+              <button
+                class="btn btn-outline-dark flex-fill d-flex align-items-center justify-content-center p-0"
+                (click)="pauseMeeting()"
+              >
+                <i class="bi bi-pause-fill me-1 fs-2"></i>
+                Pause
+              </button>
+              } @if (meetingStatus === 'Paused') {
+              <button
+                class="btn btn-outline-dark flex-fill d-flex align-items-center justify-content-center p-0"
+                (click)="resumeMeeting()"
+              >
+                <i class="bi bi-play-fill me-1 fs-2"></i>
+                Resume
+              </button>
+              } @if (meetingStatus === 'Running' || meetingStatus === 'Paused') {
+              <button
+                class="btn btn-dark flex-fill d-flex align-items-center justify-content-center p-0"
+                (click)="endMeeting()"
+              >
+                <i class="bi bi-stop-fill me-1 fs-2"></i>
+                End Meeting
+              </button>
+              }
+            </div>
+
+            <!-- Meeting Info -->
+            <div class="text-center">
+              <p class="small text-muted mb-1">{{ meetingTime }}</p>
+              <p class="small mb-0">
+                <span class="text-warning">{{ meetingLocation }}</span>
+                <span class="text-muted ms-2">{{ meetingRoom }}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Participants Section -->
+        <div class="section-wrapper">
+          <!-- Tab Header -->
+          <div class="section-tab d-flex align-items-center gap-3 mb-3">
+            <h6 class="fw-bold mb-0 text-uppercase small">Participants</h6>
+            <hr class="flex-grow-1" />
+          </div>
+
+          <!-- Participants List -->
+          <div class="participants-list">
+            @for (participant of participants; track participant.id) {
+            <div class="participant-item border rounded-3 p-3 mb-2">
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex flex-column flex-grow-1">
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <span class="small">{{ participant.name }}</span>
+                    <span
+                      class="badge rounded-pill small"
+                      [class.bg-success]="participant.status === 'Accepted'"
+                      [class.bg-warning]="participant.status === 'Pending'"
+                      [class.bg-danger]="participant.status === 'Rejected'"
+                    >
+                      {{ participant.status }}
+                    </span>
+                  </div>
+                </div>
+                <div class="form-check form-switch">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    role="switch"
+                    [checked]="participant.attendance"
+                    (change)="toggleAttendance(participant.id)"
+                  />
+                </div>
+              </div>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

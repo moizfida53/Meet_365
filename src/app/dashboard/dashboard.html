@@ -1,0 +1,185 @@
+<div class="dashboard">
+  <!-- Main Content -->
+  <main class="dashboard-main">
+    <div class="dashboard-container d-flex justify-content-between align-items-center">
+      <!-- Title Section -->
+      <div class="title-section">
+        <div class="month-selector">
+          <h2>{{ currentMonth | translate}}</h2>
+          <svg class="dropdown-icon" viewBox="0 0 21 21" fill="none">
+            <circle
+              cx="10.5"
+              cy="10.5"
+              r="8.75"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M7 9L10.5 12.5L14 9"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <div class="week-navigation">
+          <button class="nav-button" (click)="onPreviousWeek()">
+            <svg viewBox="0 0 21 21" fill="none">
+              <circle
+                cx="10.5"
+                cy="10.5"
+                r="8.75"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M12 7L8.5 10.5L12 14"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <span class="week-label">{{ 'DASHBOARD.WEEK' | translate }} {{ currentWeek }}</span>
+          <button class="nav-button" (click)="onNextWeek()">
+            <svg viewBox="0 0 21 21" fill="none">
+              <circle
+                cx="10.5"
+                cy="10.5"
+                r="8.75"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M9 7L12.5 10.5L9 14"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <span class="week-range">{{ weekRange | translate }}</span>
+        </div>
+      </div>
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <svg class="search-icon" viewBox="0 0 21 21" fill="none">
+          <circle
+            cx="9.5"
+            cy="9.5"
+            r="6.5"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M14 14L18 18"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <input
+          type="text"
+          [placeholder]="'DASHBOARD.TEXT.SEARCH_PLACEHOLDER' | translate"
+          (input)="onSearch($any($event.target).value)"
+        />
+                <button class="btn-search">{{ 'BUTTON.GO' | translate }}</button>
+
+      </div>
+    </div>
+
+<div class="tabs-container">
+  <div class="tabs-wrapper">
+    @for (tab of tabs; track tab) {
+      <div
+        class="tab"
+        [class.active]="tab.active"
+        (click)="onTabClick(tab)"
+      >
+        <p class="tab-label" [class.active]="tab.active">{{ tab.label | translate }}</p>
+        <div class="badge" [class.active]="tab.active">
+          <p class="badge-text">{{ tab.count }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+    <!-- Calendar Grid -->
+    <div class="calendar-section">
+      <div class="calendar-grid">
+        @for (day of filteredWeekDays; track day; let i = $index) {
+        <div class="day-column" [class.first]="i === 0" [class.last]="i === weekDays.length - 1">
+          <div class="day-header">
+            <span>{{ day.date }} {{ day.day | translate }}</span>
+          </div>
+          <div class="meetings-container">
+            @for (meeting of day.meetings; track meeting) {
+            <div
+              class="meeting-card"
+              [class.online]="meeting.type === 'DASHBOARD.TYPE.ONLINE'"
+              [class.offline]="meeting.type === 'DASHBOARD.TYPE.OFFLINE'" 
+              (click)="openMeetingDetails()"
+            >
+              <div class="meeting-time">{{ meeting.time.start + " - " + meeting.time.end }}</div>
+              <div class="meeting-details">
+                <p class="meeting-title">{{ meeting.title | translate }}</p>
+                <div class="meeting-type">
+                  @if (meeting.type === 'DASHBOARD.TYPE.ONLINE') {
+                  <svg class="type-icon" viewBox="0 0 14 14" fill="none">
+                    <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="0.667" />
+                    <path
+                      d="M2 7H12M7 2C5 2 3.5 4.5 3.5 7C3.5 9.5 5 12 7 12C9 12 10.5 9.5 10.5 7C10.5 4.5 9 2 7 2Z"
+                      stroke="currentColor"
+                      stroke-width="0.667"
+                    />
+                  </svg>
+                  } @if (meeting.type === 'DASHBOARD.TYPE.OFFLINE') {
+                  <svg class="type-icon" viewBox="0 0 14 14" fill="none">
+                    <rect
+                      x="2"
+                      y="5"
+                      width="4"
+                      height="7"
+                      stroke="currentColor"
+                      stroke-width="0.667"
+                    />
+                    <rect
+                      x="8"
+                      y="3"
+                      width="4"
+                      height="9"
+                      stroke="currentColor"
+                      stroke-width="0.667"
+                    />
+                  </svg>
+                  }
+                  <span>{{meeting.type | translate }}</span>
+                </div>
+              </div>
+              <div class="meeting-location">
+                <span>{{ meeting.location | translate  }}</span>
+                <svg class="arrow-icon" viewBox="0 0 14 14" fill="none">
+                  <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="0.667" />
+                  <path
+                    d="M6 5L8.5 7L6 9"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="0.667"
+                  />
+                </svg>
+              </div>
+            </div>
+            }
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+  </main>
+</div>

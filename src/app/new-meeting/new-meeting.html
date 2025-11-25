@@ -1,0 +1,50 @@
+<div class="meeting-details-wrapper">
+  <!-- Main Content -->
+  <div class="container-xxxl mt-3 mt-lg-4">
+    <!-- Page Title -->
+    <div class="text-center mb-3 mb-lg-4">
+      <h2 class="fw-bold">{{ 'NAV.NEW_MEETING' | translate }}</h2>
+    </div>
+
+    <!-- Progress Indicator -->
+    <div class="progress-indicator mb-4 mb-lg-5">
+      <div class="row justify-content-center g-0">
+        <div class="col-12 col-md-10 col-lg-8">
+          <div class="d-flex align-items-center justify-content-between position-relative">
+            <!-- Background progress line -->
+            <div [ngClass]="isArabic() ? 'progress-line-ar' : 'progress-line'" [style.--progress-fill]="progressFill"></div>
+
+            <!-- Steps -->
+            @for (step of steps; track step; let i = $index) {
+            <div
+              class="step-item d-flex flex-column align-items-center"
+              [class.active]="step.active"
+              [class.completed]="step.completed"
+            >
+              <div
+                class="step-circle bg-white rounded-circle shadow-sm d-flex align-items-center justify-content-center mb-3"
+              >
+                <div class="step-dot" [class.active]="step.active || step.completed"></div>
+              </div>
+
+              <small class="text-center step-label">{{ step.label | translate}}</small>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+    <router-outlet></router-outlet>
+
+    @if ( router.url === 'new-meeting/meeting-details'){
+
+    <app-meeting-details></app-meeting-details>
+    } @if ( router.url === 'new-meeting/agenda-items'){
+
+    <app-meeting-details></app-meeting-details>
+    } @if ( router.url === 'new-meeting/invitation-Message'){
+
+    <app-meeting-details></app-meeting-details>
+    }
+  </div>
+</div>
