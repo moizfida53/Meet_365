@@ -1,14 +1,14 @@
 <div class="meeting-details-container">
   <div class="container-xxxl">
     <div class="row">
-      <div class="col-12 main-content">
+      <div class="col-12 main-content">  
         <!-- Header Section -->
         <header class="meeting-header">
           <!-- Breadcrumb -->
           <nav aria-label="breadcrumb" class="breadcrumb-nav">
             <ol class="breadcrumb">
               <li class="breadcrumb-item">
-                <a routerLink="/all-meetings" class="breadcrumb-link">All Meetings</a>
+                <a routerLink="/all-meetings" class="breadcrumb-link">{{ 'ADDED_DOCUMENTS.allMeetings' | translate }}</a>
               </li>
               <li class="breadcrumb-item breadcrumb-arrow">
                 <svg width="20" height="20" viewBox="0 0 18 18" fill="none">
@@ -23,19 +23,19 @@
                   />
                 </svg>
               </li>
-              <li class="breadcrumb-item active">Meeting Details</li>
+              <li class="breadcrumb-item active">{{ 'ADDED_DOCUMENTS.meetingDetails' | translate }}</li>
             </ol>
           </nav>
 
           <!-- Title -->
-          <h1 class="meeting-title">Internal Delegations Discussion With CEO</h1>
+          <h1 class="meeting-title">{{ 'ADDED_DOCUMENTS.internalDelegationsDiscussionWithCEO' | translate }}</h1>
         </header>
 
         <!-- Meeting Details Section -->
         <section class="meeting-details-section">
           <div class="section-header">
-            <h2 class="section-title">Meeting Details</h2>
-            <p class="section-subtitle">Date, Status and Type.</p>
+            <h2 class="section-title">{{ 'ADDED_DOCUMENTS.meetingDetails' | translate }}</h2>
+            <p class="section-subtitle">{{ 'ADDED_DOCUMENTS.dateStatusType' | translate }}</p>
           </div>
 
           <!-- Info Cards Grid -->
@@ -57,7 +57,7 @@
                     />
                   </svg>
                 </div>
-                <p class="card-label" [class.status-label]="card.border">{{ card.label }}</p>
+                <p class="card-label" [class.status-label]="card.border">{{ 'ADDED_DOCUMENTS.' + card.label | translate }}</p>
                 <p class="card-value">{{ card.value }}</p>
               </div>
             </div>
@@ -73,9 +73,9 @@
             (click)="toggleParticipants()"
           >
             <div class="collapsible-header">
-              <h3 class="collapsible-title">Participants List</h3>
+              <h3 class="collapsible-title">{{ 'ADDED_DOCUMENTS.participantsList' | translate }}</h3>
               <div class="collapsible-toggle">
-                <span>View</span>
+                <span>{{ 'ADDED_DOCUMENTS.view' | translate }}</span>
                 <svg
                   width="20"
                   height="20"
@@ -96,16 +96,16 @@
               </div>
             </div>
             <div class="collapsible-content" *ngIf="participantsExpanded">
-              <p class="text-muted">Participant details would appear here...</p>
+              <!-- <p class="text-muted">{{ 'ADDED_DOCUMENTS.participantDetailsPlaceholder' | translate }}</p> -->
             </div>
           </div>
 
           <!-- Agenda Items -->
           <div class="collapsible-card" [class.expanded]="agendaExpanded" (click)="toggleAgenda()">
             <div class="collapsible-header">
-              <h3 class="collapsible-title">Agenda Items</h3>
+              <h3 class="collapsible-title">{{ 'ADDED_DOCUMENTS.agendaItems' | translate }}</h3>
               <div class="collapsible-toggle">
-                <span>View</span>
+                <span>{{ 'ADDED_DOCUMENTS.view' | translate }}</span>
                 <svg
                   width="20"
                   height="20"
@@ -126,7 +126,7 @@
               </div>
             </div>
             <div class="collapsible-content" *ngIf="agendaExpanded">
-              <p class="text-muted">Agenda items would appear here...</p>
+              <!-- <p class="text-muted">{{ 'ADDED_DOCUMENTS.agendaItemsPlaceholder' | translate }}</p> -->
             </div>
           </div>
         </section>
@@ -136,10 +136,8 @@
           <div class="report-card">
             <div class="report-header">
               <div class="report-info">
-                <h3 class="report-title">Meeting Report</h3>
-                <p class="report-subtitle">
-                  We've prepared a detailed report for this meeting. check the links below.
-                </p>
+                <h3 class="report-title">{{ 'ADDED_DOCUMENTS.meetingReport' | translate }}</h3>
+                <p class="report-subtitle">{{ 'ADDED_DOCUMENTS.reportDescription' | translate }}</p>
               </div>
             </div>
 
@@ -160,17 +158,12 @@
                       fill="none"
                     />
                   </svg>
-                  <p class="link-label">Recording Link</p>
+                  <p class="link-label">{{ 'ADDED_DOCUMENTS.recordingLink' | translate }}</p>
                   <div class="link-content justify-content-between">
                     <p class="link-url">https://Company-my.sharepoint.com/personal/IslamEmad</p>
                     <button
                       class="btn-copy"
-                      (click)="
-                        copyToClipboard(
-                          'recording',
-                          'https://Company-my.sharepoint.com/personal/IslamEmad'
-                        )
-                      "
+                      (click)="copyToClipboard('recording', 'https://Company-my.sharepoint.com/personal/IslamEmad')"
                     >
                       <svg width="20" height="20" viewBox="0 0 18 18" fill="none">
                         <path
@@ -183,7 +176,7 @@
                           fill="none"
                         />
                       </svg>
-                      <span>{{ copiedLink === 'recording' ? 'Copied!' : 'Copy' }}</span>
+                      <span>{{ copiedLink === 'recording' ? ('ADDED_DOCUMENTS.copied' | translate) : ('ADDED_DOCUMENTS.copy' | translate) }}</span>
                     </button>
                   </div>
                 </div>
@@ -202,17 +195,12 @@
                       fill="none"
                     />
                   </svg>
-                  <p class="link-label">Meeting Report Link</p>
+                  <p class="link-label">{{ 'ADDED_DOCUMENTS.meetingReportLink' | translate }}</p>
                   <div class="link-content justify-content-between">
                     <p class="link-url">https://Company-my.sharepoint.com/personal/IslamEmad</p>
                     <button
                       class="btn-copy"
-                      (click)="
-                        copyToClipboard(
-                          'report',
-                          'https://Company-my.sharepoint.com/personal/IslamEmad'
-                        )
-                      "
+                      (click)="copyToClipboard('report', 'https://Company-my.sharepoint.com/personal/IslamEmad')"
                     >
                       <svg width="20" height="20" viewBox="0 0 18 18" fill="none">
                         <path
@@ -225,7 +213,7 @@
                           fill="none"
                         />
                       </svg>
-                      <span>{{ copiedLink === 'report' ? 'Copied!' : 'Copy' }}</span>
+                      <span>{{ copiedLink === 'report' ? ('ADDED_DOCUMENTS.copied' | translate) : ('ADDED_DOCUMENTS.copy' | translate) }}</span>
                     </button>
                   </div>
                 </div>
@@ -235,23 +223,7 @@
         </section>
 
         <!-- Share Section -->
-        <section class="share-section">
-          <div class="share-card">
-            <div class="share-content">
-              <div class="share-info">
-                <h3 class="share-title">Share Meeting Report with participants</h3>
-                <p class="share-subtitle">You haven't shared Meeting Documents with anyone yet.</p>
-              </div>
-              <button class="btn btn-dark btn-share">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M10.1101 13.6502L13.6901 10.0602M7.40005 6.32015L15.8901 3.49015C19.7001 2.22015 21.7701 4.30015 20.5101 8.11015L17.6801 16.6002C15.7801 22.3102 12.6601 22.3102 10.7601 16.6002L9.92005 14.0802L7.40005 13.2402C1.69005 11.3402 1.69005 8.23015 7.40005 6.32015Z" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-
-                <span>Share</span>
-              </button>
-            </div>
-          </div>
-        </section>
+        <app-share-meeting></app-share-meeting>
       </div>
     </div>
   </div>

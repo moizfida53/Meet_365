@@ -308,6 +308,12 @@ $text-muted: rgba(0, 0, 0, 0.45);
     background-position: right center;
 --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23389E0D'/%3e%3c/svg%3e") !important;
 }
+// Arabic override
+
+// Arabic RTL
+.form-switch.arabic .form-check-input:checked {
+  background-position: left center !important;
+}
   .text-warning{
     color: #876800 !important;
   }

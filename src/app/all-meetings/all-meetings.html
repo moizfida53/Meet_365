@@ -4,7 +4,7 @@
       <div class="col-12 main-content">
         <!-- Header -->
         <header class="page-header">
-          <h1 class="page-title">All Meetings</h1>
+          <h1 class="page-title">{{ 'ALL_MEETINGS.TITLE' | translate }}</h1>
         </header>
 
         <!-- Main Card -->
@@ -14,22 +14,28 @@
             <section class="intro-section">
               <div class="row align-items-center g-3 g-md-4">
                 <div class="col-lg-8">
-                  <h2 class="intro-title">Check out meeting schedule and archive</h2>
+                  <h2 class="intro-title">{{ 'ALL_MEETINGS.DESCRIPTION' | translate }}</h2>
                   <p class="intro-subtitle">
-                    You can still access your meetings after conclusion. Any meeting details will always be there to view
+                    <!-- Assuming the description is split into two parts in the HTML but is one key in JSON -->
+                    {{ 'ALL_MEETINGS.DESCRIPTION_2' | translate }}
                   </p>
                 </div>
                 <div class="col-lg-4 d-flex justify-content-end">
                   <button class="btn-new-meeting" (click)="createNewMeeting()">
                     <svg width="24" height="24" viewBox="0 0 21 21" fill="none">
-                      <path [attr.d]="svgPaths.addCircle" stroke="white" 
-                            stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                      <path
+                        [attr.d]="svgPaths.addCircle"
+                        stroke="white"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        fill="none"
+                      />
                     </svg>
-                    <span>New Meeting</span>
+                    <span>{{ 'ALL_MEETINGS.NEW_MEETING' | translate }}</span>
                   </button>
                 </div>
               </div>
-              <hr class="section-divider">
+              <hr class="section-divider" />
             </section>
 
             <!-- Tabs Navigation -->
@@ -41,7 +47,8 @@
                   [class.active]="activeTab === tab.id"
                   (click)="setActiveTab(tab.id)"
                 >
-                  <span class="tab-label">{{ tab.label }}</span>
+                  <!-- Assuming tab.label is a translation key like 'ALL_MEETINGS.ALL_MEETINGS_TAB', 'ALL_MEETINGS.PLANNED', etc. -->
+                  <span class="tab-label">{{ 'ALL_MEETINGS.' + tab.label | translate }}</span>
                   <span class="tab-badge" [ngClass]="getTabBadgeClass(tab)">
                     {{ tab.count }}
                   </span>
@@ -54,59 +61,62 @@
               <!-- Desktop Table Header -->
               <div class="table-header d-none d-xl-block">
                 <div class="row g-3">
-                  <div class="col-2">Topic</div>
-                  <div class="col-2">Status</div>
-                  <div class="col-2">Type</div>
-                  <div class="col-2">Meeting Organizer</div>
-                  <div class="col-2">Meeting Date</div>
-                  <div class="col-1">Meeting Code</div>
-                  <div class="col-1">Actions</div>
+                  <div class="col-2">{{ 'ALL_MEETINGS.TOPIC' | translate }}</div>
+                  <div class="col-2">{{ 'ALL_MEETINGS.STATUS' | translate }}</div>
+                  <div class="col-2">{{ 'ALL_MEETINGS.TYPE' | translate }}</div>
+                  <div class="col-2">{{ 'ALL_MEETINGS.MEETING_ORGANIZER' | translate }}</div>
+                  <div class="col-2">{{ 'ALL_MEETINGS.MEETING_DATE' | translate }}</div>
+                  <div class="col-1">{{ 'ALL_MEETINGS.MEETING_CODE' | translate }}</div>
+                  <div class="col-1">{{ 'ALL_MEETINGS.ACTIONS' | translate }}</div>
                 </div>
               </div>
 
+              @for (m of meetingsAPi; track m.id) {
               <!-- Table Body -->
               <div class="table-body">
-                <div 
-                  *ngFor="let meeting of filteredMeetings; let i = index" 
+                <div
+                  *ngFor="let meeting of filteredMeetings; let i = index"
                   class="table-row"
                   [class.last]="i === filteredMeetings.length - 1"
                 >
                   <!-- Desktop View -->
                   <div class="row g-3 align-items-center d-none d-xl-flex">
-  <div class="col-2">
-    <p class="meeting-topic text-wrap">{{ meeting.topic }}</p>
-  </div>
-  <div class="col-2">
-    <span class="status-badge" [ngClass]="getStatusClass(meeting.status)">
-      {{ getStatusText(meeting.status) }}
-    </span>
-  </div>
-  <div class="col-2">
-    <p class="meeting-detail">{{ meeting.type }}</p>
-  </div>
-  <div class="col-2">
-    <p class="meeting-detail">{{ meeting.organizer }}</p>
-  </div>
-  <div class="col-2">
-    <p class="meeting-detail">{{ meeting.date }}</p>
-  </div>
-  <div class="col-1">
-    <p class="meeting-code">{{ meeting.code }}
-    </p>
-  </div>
-  <div class="col-1">
-    <a href="javascript:void(0)" class="details-link meeting-code"
-       (click)="navigateToDetails(meeting.code)">
-      Details
-    </a>
-  </div>
-</div>
-
+                    <div class="col-2">
+                      <p class="meeting-topic text-wrap">{{ m.name }}</p>
+                    </div>
+                    <div class="col-2">
+                      <span class="status-badge" [ngClass]="getStatusClass(meeting.status)">
+                        {{ getStatusText(meeting.status) }}
+                      </span>
+                    </div>
+                    <div class="col-2">
+                      <p class="meeting-detail">{{ m.Type }}</p>
+                    </div>
+                    <div class="col-2">
+                      <p class="meeting-detail">{{ meeting.organizer }}</p>
+                    </div>
+                    <div class="col-2">
+                      <p class="meeting-detail">{{ meeting.date }}</p>
+                    </div>
+                    <div class="col-1">
+                      <p class="meeting-code">{{ meeting.code }}</p>
+                    </div>
+                    <div class="col-1">
+                      <a
+                        href="javascript:void(0)"
+                        class="details-link meeting-code"
+                        (click)="navigateToDetails(meeting.code)"
+                      >
+                        Details
+                        <!-- No key provided for 'Details', leaving as is -->
+                      </a>
+                    </div>
+                  </div>
 
                   <!-- Mobile/Tablet View -->
                   <div class="mobile-card d-xl-none">
                     <div class="mobile-card-header">
-                      <h6 class="mobile-topic ">{{ meeting.topic }}</h6>
+                      <h6 class="mobile-topic">{{ meeting.topic }}</h6>
                       <span class="status-badge" [ngClass]="getStatusClass(meeting.status)">
                         {{ getStatusText(meeting.status) }}
                       </span>
@@ -114,27 +124,30 @@
                     <div class="mobile-card-body">
                       <div class="row g-2 g-md-3">
                         <div class="col-6 col-sm-6">
-                          <p class="mobile-label">Type</p>
+                          <p class="mobile-label">{{ 'ALL_MEETINGS.TYPE' | translate }}</p>
                           <p class="mobile-value">{{ meeting.type }}</p>
                         </div>
                         <div class="col-6 col-sm-6">
-                          <p class="mobile-label">Organizer</p>
+                          <p class="mobile-label">
+                            {{ 'ALL_MEETINGS.MEETING_ORGANIZER' | translate }}
+                          </p>
                           <p class="mobile-value">{{ meeting.organizer }}</p>
                         </div>
                         <div class="col-6 col-sm-6">
-                          <p class="mobile-label">Date</p>
+                          <p class="mobile-label">{{ 'ALL_MEETINGS.MEETING_DATE' | translate }}</p>
                           <p class="mobile-value">{{ meeting.date }}</p>
                         </div>
                         <div class="col-6 col-sm-6">
-                          <p class="mobile-label">Code</p>
+                          <p class="mobile-label">{{ 'ALL_MEETINGS.MEETING_CODE' | translate }}</p>
                           <p class="mobile-value d-flex justify-content-space-between">
                             {{ meeting.code }}
-                            <a 
-                              href="javascript:void(0)" 
+                            <a
+                              href="javascript:void(0)"
                               class="details-link"
                               (click)="navigateToDetails(meeting.code)"
                             >
                               Details
+                              <!-- No key provided for 'Details', leaving as is -->
                             </a>
                           </p>
                         </div>
@@ -146,8 +159,10 @@
                 <!-- Empty State -->
                 <div *ngIf="filteredMeetings.length === 0" class="empty-state">
                   <p class="empty-message">No meetings found in this category.</p>
+                  <!-- No key provided, leaving as is -->
                 </div>
               </div>
+              }
             </section>
           </div>
         </div>

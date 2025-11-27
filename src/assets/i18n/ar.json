@@ -54,7 +54,11 @@
     "CREATE_MEETING-SM": "إنشاء اجتماع",
     "BROWSE": "تصفح",
     "CANCEL_MEETING": "إلغاء الاجتماع",
-    "POSTPONE_MEETING": "تأجيل الاجتماع"
+    "POSTPONE_MEETING": "تأجيل الاجتماع",
+    "CANCEL": "إلغاء",
+    "SHARE": "مشاركة",
+    "SHARE_MORE": "مشاركة المزيد",
+    "ADD_RECIPIENT": "إضافة مستلم"
   },
   "MEETING_FORM": {
     "STEPS": {
@@ -152,5 +156,98 @@
       "CONTACT_DETAILS": "تفاصيل الاتصال",
       "ACTIONS": "الإجراءات"
     }
+  },
+  "ADDED_DOCUMENTS": {
+    "allMeetings": "جميع الاجتماعات",
+    "meetingDetails": "تفاصيل الاجتماع",
+    "internalDelegationsDiscussionWithCEO": "مناقشة التفويضات الداخلية مع الرئيس التنفيذي",
+    "dateStatusType": "التاريخ، الحالة والنوع",
+    "meetingDate": "تاريخ الاجتماع",
+    "meetingTime": "وقت الاجتماع",
+    "faceToFaceMeeting": "اجتماع وجهاً لوجه",
+    "room": "الغرفة",
+    "meetingCode": "كود الاجتماع",
+    "status": "الحالة",
+    "completed": "مكتمل",
+    "participantsList": "قائمة المشاركين",
+    "view": "عرض",
+    "agendaItems": "بنود جدول الأعمال",
+    "meetingReport": "تقرير الاجتماع",
+    "reportDescription": "لقد قمنا بإعداد تقرير مفصل لهذا الاجتماع. تحقق من الروابط أدناه.",
+    "recordingLink": "رابط التسجيل",
+    "copy": "نسخ",
+    "meetingReportLink": "رابط تقرير الاجتماع",
+    "shareReport": "مشاركة تقرير الاجتماع مع المشاركين",
+    "noSharedDocuments": "لم تقم بمشاركة مستندات الاجتماع مع أي شخص بعد.",
+    "SharedDocuments": "لقد قمت بمشاركة تقرير الاجتماع مع الأشخاص التاليين.",
+
+    "SHARE_MEETING": {
+      "SHARE_MEETING_DOCUMENTS": "مشاركة مستندات الاجتماع",
+      "SHARE_MEETING_DESCRIPTION": "شارك رابط تسجيل الاجتماع ومحضر الاجتماع مع الأشخاص المعنيين.",
+      "RECIPIENT_NAME": "اسم المستلم",
+      "CONTACT_DETAILS": "تفاصيل الاتصال",
+      "SEARCH_ALL_MEETINGS": "البحث في جميع الاجتماعات...",
+      "SHARING_VIA": "المشاركة عبر",
+      "EMAIL": "البريد الإلكتروني",
+      "EMAIL_ADDRESS": "عنوان البريد الإلكتروني",
+      "ENTER_RECIPIENT_EMAIL": "أدخل عنوان البريد الإلكتروني للمستلم",
+      "SMS": "رسالة نصية",
+      "PHONE_NUMBER": "رقم الهاتف",
+      "ENTER_RECIPIENT_PHONE": "أدخل رقم هاتف المستلم"
+    }
+  },
+  "MEETING_DASHBOARD": {
+    "INTERNAL_DELEGATIONS_DISCUSSION": "مناقشة التفويضات الداخلية مع المدير التنفيذي",
+    "AGENDA_ITEMS": "بنود جدول الأعمال",
+    "NOTES_ACTIONS": "الملاحظات والإجراءات",
+    "MEETING_NOTES_PLACEHOLDER": "ملاحظات الاجتماع هنا!",
+    "MANAGEMENT": "الإدارة",
+    "MEETING_NOTES_DESCRIPTION": "ابدأ جدول اجتماع من القائمة على اليسار. ستظهر أي ملاحظات أو عناصر إجراء تقوم بها هنا طوال مدة الاجتماع لتظل دائمًا على اطلاع.",
+    "BUTTON": {
+      "START": "ابدأ",
+      "SET_STATUS": "تعيين الحالة",
+      "POSTPONE": "تأجيل",
+      "COMPLETE": "اكتمل",
+      "MOM": "محضر الاجتماع",
+      "ACTION_ITEM": "عنصر إجراء",
+      "ACTION_TITLE": "عنوان الإجراء",
+      "ENTER_ACTION_TITLE": "أدخل عنوان عنصر الإجراء...",
+      "ACTION_DETAILS": "تفاصيل الإجراء",
+      "ENTER_ACTION_DETAILS": "أدخل تفاصيل عنصر الإجراء...",
+      "ASSOCIATED_MEMBERS": "الأعضاء المرتبطون",
+      "ENTER_MEMBERS": "أدخل الأسماء مفصولة بفاصلة ','",
+      "DUE_DATE": "تاريخ الاستحقاق (اختياري)",
+      "CONFIRM_ACTION_ITEM": "تأكيد عنصر الإجراء",
+      "MOM_TITLE": "عنوان محضر الاجتماع",
+      "ENTER_MOM_TITLE": "أدخل عنوان محضر الاجتماع...",
+      "MOM_DETAILS": "تفاصيل محضر الاجتماع",
+      "ENTER_MOM_DETAILS": "أدخل تفاصيل محضر الاجتماع...",
+      "CONFIRM_MOM": "تأكيد محضر الاجتماع"
+    },
+    "STATUS": {
+      "Accepted": "مقبول",
+      "Pending": "قيد الانتظار",
+      "Rejected": "مرفوض",
+      "Completed": "مكتمل",
+      "Postponed": "مؤجل",
+      "Ongoing": "جاري",
+      "Not Started": "لم يبدأ"
+    }
+  },
+   "ALL_MEETINGS": {
+    "TITLE": "جميع الاجتماعات",
+ "DESCRIPTION": "تحقق من جدول الاجتماعات والأرشيف.",
+  "DESCRIPTION_2": "لا يزال بإمكانك الوصول إلى اجتماعاتك بعد الانتهاء. ستظل جميع تفاصيل الاجتماع متاحة للعرض دائمًا.",    "NEW_MEETING": "اجتماع جديد",
+    "ALL_MEETINGS_TAB": "جميع الاجتماعات",
+    "PLANNED": "مخطط",
+    "COMPLETED": "مكتمل",
+    "CANCELED": "ملغي",
+    "TOPIC": "الموضوع",
+    "STATUS": "الحالة",
+    "TYPE": "النوع",
+    "MEETING_ORGANIZER": "منظم الاجتماع",
+    "MEETING_DATE": "تاريخ الاجتماع",
+    "MEETING_CODE": "رمز الاجتماع",
+    "ACTIONS": "الإجراءات"
   }
 }

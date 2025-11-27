@@ -1,6 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
+import { MeetingService } from '../../services/Meeting.service';
 
 interface Meeting {
   topic: string;
@@ -26,13 +28,27 @@ interface StatusStyle {
 @Component({
   selector: 'app-all-meetings',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule,TranslateModule],
   templateUrl: './all-meetings.html',
   styleUrls: ['./all-meetings.scss'],
 })
 export class AllMeetingsComponent {
   private router = inject(Router);
 
+  meetingsAPi: any[] = [];
+
+  constructor(private meetingService: MeetingService) {}
+
+  ngOnInit(): void {
+    this.load();
+  }
+
+  load() {
+    this.meetingService.getAll()
+      .subscribe(res => {
+        this.meetingsAPi = res;
+      });
+  }
   activeTab = 'all';
 
   svgPaths = {
@@ -41,10 +57,10 @@ export class AllMeetingsComponent {
   };
 
   tabs: Tab[] = [
-    { id: 'all', label: 'All Meetings', count: 8, bgClass: 'bg-dark' },
-    { id: 'planned', label: 'Planned', count: 5, bgClass: 'bg-secondary' },
-    { id: 'completed', label: 'Completed', count: 3, bgClass: 'bg-secondary' },
-    { id: 'canceled', label: 'Canceled', count: 1, bgClass: 'bg-danger' },
+    { id: 'all', label: 'ALL_MEETINGS_TAB', count: 8, bgClass: 'bg-dark' },
+    { id: 'planned', label: 'PLANNED', count: 5, bgClass: 'bg-secondary' },
+    { id: 'completed', label: 'COMPLETED', count: 3, bgClass: 'bg-secondary' },
+    { id: 'canceled', label: 'CANCELED', count: 1, bgClass: 'bg-danger' },
   ];
 
   meetings: Meeting[] = [

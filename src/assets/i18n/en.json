@@ -53,10 +53,13 @@
     "ADD_PARTICIPANT": "Add Participant",
     "CREATE_MEETING": "Create Meeting & Send Invitations",
     "CREATE_MEETING-SM": "Create Meeting",
-    "BROWSE":"Browse",
-    "CANCEL_MEETING":"Cancel Meeting",
-    "POSTPONE_MEETING":"Postpone Meeting"
-
+    "BROWSE": "Browse",
+    "CANCEL_MEETING": "Cancel Meeting",
+    "POSTPONE_MEETING": "Postpone Meeting",
+    "CANCEL": "Cancel",
+    "SHARE": "Share",
+    "SHARE_MORE": "Share More",
+    "ADD_RECIPIENT": "Add Recipient"
   },
 
   "MEETING_FORM": {
@@ -131,7 +134,7 @@
       "CONTACT_PLACEHOLDER": "Enter Contact..."
     }
   },
-    "MEETING_PLANNED": {
+  "MEETING_PLANNED": {
     "ALL_MEETINGS": "All Meetings",
     "MEETING_DETAILS": "Meeting Details",
     "MEETING_TITLE": "Internal Delegations Discussion With CEO",
@@ -155,5 +158,99 @@
       "CONTACT_DETAILS": "Contact Details",
       "ACTIONS": "Actions"
     }
+  },
+
+  "ADDED_DOCUMENTS": {
+    "allMeetings": "All Meetings",
+    "meetingDetails": "Meeting Details",
+    "internalDelegationsDiscussionWithCEO": "Internal Delegations Discussion With CEO",
+    "dateStatusType": "Date, Status and Type",
+    "meetingDate": "Meeting Date",
+    "meetingTime": "Meeting Time",
+    "faceToFaceMeeting": "Face to Face Meeting",
+    "room": "Room",
+    "meetingCode": "Meeting Code",
+    "status": "Status",
+    "completed": "Completed",
+    "participantsList": "Participants List",
+    "view": "View",
+    "agendaItems": "Agenda Items",
+    "meetingReport": "Meeting Report",
+    "reportDescription": "We've prepared a detailed report for this meeting. Check the links below.",
+    "recordingLink": "Recording Link",
+    "copy": "Copy",
+    "meetingReportLink": "Meeting Report Link",
+    "shareReport": "Share Meeting Report with participants",
+    "noSharedDocuments": "You haven't shared Meeting Documents with anyone yet.",
+    "SharedDocuments": "You’ve shared the meeting report with the following people.",
+    "SHARE_MEETING": {
+      "SHARE_MEETING_DOCUMENTS": "Share Meeting Documents",
+      "SHARE_MEETING_DESCRIPTION": "Share meeting recording link and minutes of meeting with relevant people.",
+      "RECIPIENT_NAME": "Recipient Name",
+      "CONTACT_DETAILS":"Contact Details",
+      "SEARCH_ALL_MEETINGS": "Search all meetings...",
+      "SHARING_VIA": "Sharing Via",
+      "EMAIL": "Email",
+      "EMAIL_ADDRESS": "Email Address",
+      "ENTER_RECIPIENT_EMAIL": "Enter recipient's email address",
+      "SMS": "SMS",
+      "PHONE_NUMBER": "Phone Number",
+      "ENTER_RECIPIENT_PHONE": "Enter recipient's phone number"
+    }
+  },
+  "MEETING_DASHBOARD": {
+    "INTERNAL_DELEGATIONS_DISCUSSION": "Internal Delegations Discussion With CEO",
+    "AGENDA_ITEMS": "Agenda Items",
+    "NOTES_ACTIONS": "Notes & Actions",
+    "MEETING_NOTES_PLACEHOLDER": "Meeting Notes Goes Here!",
+    "MANAGEMENT": "Management",
+    "MEETING_NOTES_DESCRIPTION": "Start a meeting agenda from the list on the left. Any notes or action items you take will appear here throughout the entire meeting so you can always be on top of things.",
+    "BUTTON": {
+      "START": "Start",
+      "SET_STATUS": "Set Status",
+      "POSTPONE": "Postpone",
+      "COMPLETE": "Complete",
+      "MOM": "MOM",
+      "ACTION_ITEM": "Action Item",
+      "ACTION_TITLE": "Action Title",
+      "ENTER_ACTION_TITLE": "Enter Action Item Title...",
+      "ACTION_DETAILS": "Action Details",
+      "ENTER_ACTION_DETAILS": "Enter Action Item Details...",
+      "ASSOCIATED_MEMBERS": "Associated Members",
+      "ENTER_MEMBERS": "Enter names separated by a ','",
+      "DUE_DATE": "Due Date (Optional)",
+      "CONFIRM_ACTION_ITEM": "Confirm Action Item",
+      "MOM_TITLE": "MOM Title",
+      "ENTER_MOM_TITLE": "Enter MOM Title...",
+      "MOM_DETAILS": "MOM Details",
+      "ENTER_MOM_DETAILS": "Enter MOM Details...",
+      "CONFIRM_MOM": "Confirm MOM"
+    },
+    "STATUS": {
+      "Accepted": "Accepted",
+      "Pending": "Pending",
+      "Rejected": "Rejected",
+      "Completed": "Completed",
+      "Postponed": "Postponed",
+      "Ongoing": "Ongoing",
+      "Not Started": "Not Started"
+    }
+  },
+   "ALL_MEETINGS": {
+    "TITLE": "All Meetings",
+    "DESCRIPTION": "Check out meeting schedule and archive.",
+    "DESCRIPTION_2":"You can still access your meetings after conclusion. Any meeting details will always be there to view.",
+    "NEW_MEETING": "New Meeting",
+    "ALL_MEETINGS_TAB": "All Meetings",
+    "PLANNED": "Planned",
+    "COMPLETED": "Completed",
+    "CANCELED": "Canceled",
+    "TOPIC": "Topic",
+    "STATUS": "Status",
+    "TYPE": "Type",
+    "MEETING_ORGANIZER": "Meeting Organizer",
+    "MEETING_DATE": "Meeting Date",
+    "MEETING_CODE": "Meeting Code",
+    "ACTIONS": "Actions"
   }
 }

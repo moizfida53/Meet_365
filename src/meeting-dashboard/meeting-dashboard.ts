@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { interval, Subscription } from 'rxjs';
 import { routes } from '../app/app.routes';
 import { Router } from '@angular/router';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 type AgendaStatus = 'Not Started' | 'Ongoing' | 'Completed' | 'Postponed';
 type MeetingStatus = 'Not Started' | 'Running' | 'Paused' | 'Ended';
@@ -53,15 +54,20 @@ interface MOMForm {
 @Component({
   selector: 'app-meeting-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule,TranslateModule],
   templateUrl: './meeting-dashboard.html',
   styleUrls: ['./meeting-dashboard.scss']
 })
 export class MeetingDashboardComponent implements OnInit, OnDestroy {
     private router = inject(Router);
+  private translate = inject(TranslateService);
 
+isArabic(): boolean {
+  return this.translate.currentLang === 'ar';
+}
+  
   // Meeting state
-  meetingTitle: string = 'Internal Delegations Discussion With CEO';
+  meetingTitle: string = 'MEETING_DASHBOARD.INTERNAL_DELEGATIONS_DISCUSSION';
   meetingTime: string = '9:00 - 11:00';
   meetingLocation: string = 'Face to Face';
   meetingRoom: string = 'Room 3A';

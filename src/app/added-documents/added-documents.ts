@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { ShareMeeting } from "../share-meeting/share-meeting";
 
 interface SvgPath {
   d: string;
@@ -40,7 +41,7 @@ interface MeetingDetail {
 @Component({
   selector: 'app-meeting-details',
   standalone: true,
-  imports: [CommonModule, RouterLink,TranslateModule],
+  imports: [CommonModule, RouterLink, TranslateModule, ShareMeeting],
   templateUrl: './added-documents.html',
   styleUrls: ['./added-documents.scss']
 })
@@ -69,11 +70,11 @@ export class AddedDocuments {
 
 
   infoCards: InfoCard[] = [
-    { icon: this.svgPaths.calendar, label: 'Meeting Date', value: '28/10/2025', bgColor: 'bg-light' },
-    { icon: this.svgPaths.clock, label: 'Meeting Time', value: '9:00 - 11:00', bgColor: 'bg-light' },
-    { icon: this.svgPaths.location, label: 'Face to Face Meeting', value: 'Room 5A', bgColor: 'bg-light' },
-    { icon: this.svgPaths.hashtag, label: 'Meeting Code', value: 'MM-0123', bgColor: 'bg-light' },
-    { icon: this.svgPaths.tickCircle, label: 'Status', value: 'Completed', bgColor: 'bg-success-subtle', border: 'border-dark' }
+    { icon: this.svgPaths.calendar, label: 'meetingDate', value: '28/10/2025', bgColor: 'bg-light' },
+    { icon: this.svgPaths.clock, label: 'meetingTime', value: '9:00 - 11:00', bgColor: 'bg-light' },
+    { icon: this.svgPaths.location, label: 'faceToFaceMeeting', value: 'Room 5A', bgColor: 'bg-light' },
+    { icon: this.svgPaths.hashtag, label: 'meetingCode', value: 'MM-0123', bgColor: 'bg-light' },
+    { icon: this.svgPaths.tickCircle, label: 'status', value: 'Completed', bgColor: 'bg-success-subtle', border: 'border-dark' }
   ];
 
   toggleParticipants(): void {

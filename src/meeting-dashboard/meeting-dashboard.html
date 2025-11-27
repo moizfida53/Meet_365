@@ -1,7 +1,8 @@
 <div class="meeting-dashboard-wrapper bg-white">
   <!-- Header -->
   <div class="dashboard-header bg-white px-4 py-3 text-center mb-4">
-    <h5 class="fw-bold fs-4 mb-0">{{ meetingTitle }}</h5>
+    <!-- Assuming meetingTitle is a variable that holds the key or the translated title -->
+    <h5 class="fw-bold fs-4 mb-0">{{ meetingTitle | translate }}</h5>
   </div>
 
   <!-- Main Content Grid -->
@@ -12,7 +13,9 @@
         <div class="section-wrapper">
           <!-- Tab Header -->
           <div class="section-tab d-flex align-items-center gap-3 mb-3">
-            <h6 class="fw-bold mb-0 text-uppercase small">Agenda Items</h6>
+            <h6 class="fw-bold mb-0 text-uppercase small">
+              {{ 'MEETING_DASHBOARD.AGENDA_ITEMS' | translate }}
+            </h6>
             <hr class="flex-grow-1" />
           </div>
 
@@ -29,12 +32,12 @@
               @if (item.status === 'Not Started') {
               <div class="agenda-content bg-light rounded-3 p-3">
                 <div class="d-flex align-items-center justify-content-between">
-                  <span class="fw-medium">{{ item.title }}</span>
+                  <span class="fw-medium">{{ item.title | translate }}</span>
                   <button
                     class="btn btn-sm btn-link p-0 text-decoration-none d-flex align-items-center gap-1"
                     (click)="startAgendaItem(item.id)"
                   >
-                    <span class="small">Start</span>
+                    <span class="small">{{ 'MEETING_DASHBOARD.BUTTON.START' | translate }}</span>
                     <i class="bi bi-arrow-down-circle"></i>
                   </button>
                 </div>
@@ -56,7 +59,9 @@
                         class="btn btn-light btn-sm d-flex align-items-center gap-2"
                         (click)="toggleStatusMenu()"
                       >
-                        <span class="small">Set Status</span>
+                        <span class="small">{{
+                          'MEETING_DASHBOARD.BUTTON.SET_STATUS' | translate
+                        }}</span>
                         <i class="bi bi-chevron-down"></i>
                       </button>
                       @if (showStatusMenu) {
@@ -66,14 +71,14 @@
                           (click)="postponeAgendaItem(item.id); toggleStatusMenu()"
                         >
                           <i class="bi bi-three-dots me-2"></i>
-                          Postpone
+                          {{ 'MEETING_DASHBOARD.BUTTON.POSTPONE' | translate }}
                         </button>
                         <button
                           class="dropdown-item"
                           (click)="completeAgendaItem(item.id); toggleStatusMenu()"
                         >
                           <i class="bi bi-check-circle me-2"></i>
-                          Complete
+                          {{ 'MEETING_DASHBOARD.BUTTON.COMPLETE' | translate }}
                         </button>
                       </div>
                       }
@@ -83,6 +88,7 @@
                   <!-- Note Type Selector -->
                   <div class="note-type-selector">
                     <label class="small fw-bold text-uppercase mb-2">Take a Note</label>
+                    <!-- This is not in the JSON, leaving as is or assuming it's a new key -->
                     <div class="d-flex gap-4">
                       <button
                         class="btn-note-type"
@@ -94,7 +100,7 @@
                           [class.bi-circle]="currentNoteType !== 'MOM'"
                           [class.bi-circle-fill]="currentNoteType === 'MOM'"
                         ></i>
-                        <span class="small">MOM</span>
+                        <span class="small">{{ 'MEETING_DASHBOARD.BUTTON.MOM' | translate }}</span>
                       </button>
                       <button
                         class="btn-note-type"
@@ -106,7 +112,9 @@
                           [class.bi-circle]="currentNoteType !== 'ActionItem'"
                           [class.bi-circle-fill]="currentNoteType === 'ActionItem'"
                         ></i>
-                        <span class="small">Action Item</span>
+                        <span class="small">{{
+                          'MEETING_DASHBOARD.BUTTON.ACTION_ITEM' | translate
+                        }}</span>
                       </button>
                     </div>
                   </div>
@@ -114,38 +122,46 @@
                   @if (currentNoteType === 'ActionItem') {
                   <div class="note-form">
                     <div class="mb-3">
-                      <label class="form-label small fw-bold text-uppercase">Action Title</label>
+                      <label class="form-label small fw-bold text-uppercase">{{
+                        'MEETING_DASHBOARD.BUTTON.ACTION_TITLE' | translate
+                      }}</label>
                       <input
                         type="text"
                         class="form-control form-control-dark"
-                        placeholder="Enter Action Item Title..."
+                        placeholder="{{
+                          'MEETING_DASHBOARD.BUTTON.ENTER_ACTION_TITLE' | translate
+                        }}"
                         [(ngModel)]="actionItemForm.title"
                       />
                     </div>
                     <div class="mb-3">
-                      <label class="form-label small fw-bold text-uppercase">Action Details</label>
+                      <label class="form-label small fw-bold text-uppercase">{{
+                        'MEETING_DASHBOARD.BUTTON.ACTION_DETAILS' | translate
+                      }}</label>
                       <textarea
                         class="form-control form-control-dark"
                         rows="3"
-                        placeholder="Enter Action Item Details..."
+                        placeholder="{{
+                          'MEETING_DASHBOARD.BUTTON.ENTER_ACTION_DETAILS' | translate
+                        }}"
                         [(ngModel)]="actionItemForm.description"
                       ></textarea>
                     </div>
                     <div class="mb-3">
-                      <label class="form-label small fw-bold text-uppercase"
-                        >Associated Members</label
-                      >
+                      <label class="form-label small fw-bold text-uppercase">{{
+                        'MEETING_DASHBOARD.BUTTON.ASSOCIATED_MEMBERS' | translate
+                      }}</label>
                       <input
                         type="text"
                         class="form-control form-control-dark"
-                        placeholder="Enter names separated by a ','"
+                        placeholder="{{ 'MEETING_DASHBOARD.BUTTON.ENTER_MEMBERS' | translate }}"
                         [(ngModel)]="actionItemForm.associatedMembers"
                       />
                     </div>
                     <div class="mb-3">
-                      <label class="form-label small fw-bold text-uppercase"
-                        >Due Date (Optional)</label
-                      >
+                      <label class="form-label small fw-bold text-uppercase">{{
+                        'MEETING_DASHBOARD.BUTTON.DUE_DATE' | translate
+                      }}</label>
 
                       <div class="input-group date-wrapper" (click)="openDatePicker()">
                         <input
@@ -162,7 +178,7 @@
                     </div>
 
                     <button class="btn btn-success w-100 shadow-sm" (click)="addActionItem()">
-                      Confirm Action Item
+                      {{ 'MEETING_DASHBOARD.BUTTON.CONFIRM_ACTION_ITEM' | translate }}
                     </button>
                   </div>
                   }
@@ -171,25 +187,29 @@
                   @if (currentNoteType === 'MOM') {
                   <div class="note-form">
                     <div class="mb-3">
-                      <label class="form-label small fw-bold text-uppercase">MOM Title</label>
+                      <label class="form-label small fw-bold text-uppercase">{{
+                        'MEETING_DASHBOARD.BUTTON.MOM_TITLE' | translate
+                      }}</label>
                       <input
                         type="text"
                         class="form-control form-control-dark"
-                        placeholder="Enter MOM Title..."
+                        placeholder="{{ 'MEETING_DASHBOARD.BUTTON.ENTER_MOM_TITLE' | translate }}"
                         [(ngModel)]="momForm.title"
                       />
                     </div>
                     <div class="mb-3">
-                      <label class="form-label small fw-bold text-uppercase">MOM Details</label>
+                      <label class="form-label small fw-bold text-uppercase">{{
+                        'MEETING_DASHBOARD.BUTTON.MOM_DETAILS' | translate
+                      }}</label>
                       <textarea
                         class="form-control form-control-dark"
                         rows="3"
-                        placeholder="Enter MOM Details..."
+                        placeholder="{{ 'MEETING_DASHBOARD.BUTTON.ENTER_MOM_DETAILS' | translate }}"
                         [(ngModel)]="momForm.description"
                       ></textarea>
                     </div>
                     <button class="btn btn-success w-100 shadow-sm" (click)="addMOM()">
-                      Confirm MOM
+                      {{ 'MEETING_DASHBOARD.BUTTON.CONFIRM_MOM' | translate }}
                     </button>
                   </div>
                   }
@@ -203,7 +223,8 @@
                 <div class="d-flex align-items-center justify-content-between">
                   <span class="fw-medium">{{ item.title }}</span>
                   <span class="small" [ngClass]="getAgendaStatusColor(item.status)">
-                    {{ item.status }}
+                    <!-- Status translation using pipe -->
+                    {{ 'MEETING_DASHBOARD.STATUS.' + item.status | translate }}
                   </span>
                 </div>
               </div>
@@ -219,7 +240,9 @@
         <div class="section-wrapper">
           <!-- Tab Header -->
           <div class="section-tab d-flex align-items-center gap-3 mb-3">
-            <h6 class="fw-bold mb-0 text-uppercase small">Notes & Actions</h6>
+            <h6 class="fw-bold mb-0 text-uppercase small">
+              {{ 'MEETING_DASHBOARD.NOTES_ACTIONS' | translate }}
+            </h6>
             <hr class="flex-grow-1" />
           </div>
 
@@ -230,14 +253,14 @@
             <div class="empty-state text-center py-5">
               <div class="mb-4">
                 <video autoplay loop muted playsinline class="empty-video">
-                  <source src="taking-notes.mp4" type="video/mp4" />
+                  <source src="/assets/Images/taking-notes.mp4" type="video/mp4" />
                 </video>
               </div>
-              <h6 class="fw-bold mb-2">Meeting Notes Goes Here!</h6>
+              <h6 class="fw-bold mb-2">
+                {{ 'MEETING_DASHBOARD.MEETING_NOTES_PLACEHOLDER' | translate }}
+              </h6>
               <p class="text-muted small">
-                Start a meeting agenda from the list on the left. Any notes or action items you take
-                will appear here throughout the entire meeting so you can always be on top of
-                things.
+                {{ 'MEETING_DASHBOARD.MEETING_NOTES_DESCRIPTION' | translate }}
               </p>
             </div>
             }
@@ -253,7 +276,9 @@
                     [class.active]="activeTab === 'actionItems'"
                     (click)="activeTab = 'actionItems'"
                   >
-                    <span class="fw-bold text-uppercase small">Action Items</span>
+                    <span class="fw-bold text-uppercase small">{{
+                      'MEETING_DASHBOARD.BUTTON.ACTION_ITEM' | translate
+                    }}</span>
                     <span class="badge rounded-pill bg-dark ms-2">{{ actionItemCount }}</span>
                   </button>
                 </li>
@@ -263,7 +288,9 @@
                     [class.active]="activeTab === 'mom'"
                     (click)="activeTab = 'mom'"
                   >
-                    <span class="text-uppercase small">Minutes of Meeting</span>
+                    <span class="text-uppercase small">{{
+                      'MEETING_DASHBOARD.BUTTON.MOM' | translate
+                    }}</span>
                     <span class="badge rounded-pill bg-secondary ms-2">{{ momCount }}</span>
                   </button>
                 </li>
@@ -278,7 +305,9 @@
                     <div class="d-flex align-items-center gap-2">
                       <span class="small text-muted">{{ note.agendaTitle }}</span>
                       <i class="bi bi-circle-fill text-success" style="font-size: 6px"></i>
-                      <span class="small text-success">Action Item</span>
+                      <span class="small text-success">{{
+                        'MEETING_DASHBOARD.BUTTON.ACTION_ITEM' | translate
+                      }}</span>
                     </div>
                     <div class="d-flex align-items-center gap-2">
                       <span class="small text-muted">{{ note.timestamp }}</span>
@@ -315,7 +344,9 @@
                     <div class="d-flex align-items-center gap-2">
                       <span class="small text-muted">{{ note.agendaTitle }}</span>
                       <i class="bi bi-circle-fill text-primary" style="font-size: 6px"></i>
-                      <span class="small text-primary">MOM</span>
+                      <span class="small text-primary">{{
+                        'MEETING_DASHBOARD.BUTTON.MOM' | translate
+                      }}</span>
                     </div>
                     <div class="d-flex align-items-center gap-2">
                       <span class="small text-muted">{{ note.timestamp }}</span>
@@ -345,7 +376,10 @@
         <div class="section-wrapper mb-4">
           <!-- Tab Header -->
           <div class="section-tab d-flex align-items-center gap-3 mb-3">
-            <h6 class="fw-bold mb-0 text-uppercase small">Management</h6>
+            <h6 class="fw-bold mb-0 text-uppercase small">
+              {{ 'MEETING_DASHBOARD.MANAGEMENT' | translate }}
+            </h6>
+            <!-- No key provided, leaving as is -->
             <hr class="flex-grow-1" />
           </div>
 
@@ -374,13 +408,16 @@
                   [class.text-warning]="meetingStatus === 'Paused'"
                 >
                   @switch (meetingStatus) { @case ('Not Started') {
-                  <span>Meeting Hasn't Started Yet</span>
+                  <span>{{ 'MEETING_DASHBOARD.STATUS.Not Started' | translate }}</span>
                   } @case ('Running') {
                   <span>Meeting Running...</span>
+                  <!-- No key provided, leaving as is -->
                   } @case ('Paused') {
                   <span>Meeting Paused</span>
+                  <!-- No key provided, leaving as is -->
                   } @case ('Ended') {
                   <span>Meeting Ended</span>
+                  <!-- No key provided, leaving as is -->
                   } }
                 </span>
               </div>
@@ -394,7 +431,7 @@
                 (click)="startMeeting()"
               >
                 <i class="bi bi-play-fill me-1 fs-2"></i>
-                Start Meeting
+                {{ 'MEETING_DASHBOARD.BUTTON.START' | translate }}
               </button>
               } @if (meetingStatus === 'Running') {
               <button
@@ -403,6 +440,7 @@
               >
                 <i class="bi bi-pause-fill me-1 fs-2"></i>
                 Pause
+                <!-- No key provided, leaving as is -->
               </button>
               } @if (meetingStatus === 'Paused') {
               <button
@@ -411,6 +449,7 @@
               >
                 <i class="bi bi-play-fill me-1 fs-2"></i>
                 Resume
+                <!-- No key provided, leaving as is -->
               </button>
               } @if (meetingStatus === 'Running' || meetingStatus === 'Paused') {
               <button
@@ -419,6 +458,7 @@
               >
                 <i class="bi bi-stop-fill me-1 fs-2"></i>
                 End Meeting
+                <!-- No key provided, leaving as is -->
               </button>
               }
             </div>
@@ -439,6 +479,7 @@
           <!-- Tab Header -->
           <div class="section-tab d-flex align-items-center gap-3 mb-3">
             <h6 class="fw-bold mb-0 text-uppercase small">Participants</h6>
+            <!-- No key provided, leaving as is -->
             <hr class="flex-grow-1" />
           </div>
 
@@ -456,11 +497,12 @@
                       [class.bg-warning]="participant.status === 'Pending'"
                       [class.bg-danger]="participant.status === 'Rejected'"
                     >
-                      {{ participant.status }}
+                      <!-- Status translation using pipe -->
+                      {{ 'MEETING_DASHBOARD.STATUS.' + participant.status | translate }}
                     </span>
                   </div>
                 </div>
-                <div class="form-check form-switch">
+                <div class="form-check form-switch" [class.arabic]="isArabic()">
                   <input
                     class="form-check-input"
                     type="checkbox"

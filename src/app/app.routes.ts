@@ -9,12 +9,11 @@ import { MeetingPlannedComponent } from './meeting-planned/meeting-planned';
 import { AddedDocuments } from './added-documents/added-documents';
 import { AllMeetingsComponent } from './all-meetings/all-meetings';
 import { MeetingDashboardComponent } from '../meeting-dashboard/meeting-dashboard';
-import { ShareMeetingDocumentsComponent } from './share-meeting/share-meeting';
 
 export const routes: Routes = [
   {
     path:"",
-    component:ShareMeetingDocumentsComponent,
+    component:LoginComponent,
     title:"Login Page"
   },
 

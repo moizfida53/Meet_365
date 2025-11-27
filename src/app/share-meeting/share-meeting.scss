@@ -1,782 +1,508 @@
-// ============================================================================
-// Variables & Mixins
-// ============================================================================
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/mixins';
 
-$primary-dark: #28282b;
-$success-color: #389e0d;
-$danger-color: #ff4d4f;
-$warning-color: #faad14;
-$info-color: #1890ff;
-$light-bg: #f7f7f8;
-$border-color: #dadadd;
-$text-primary: rgba(0, 0, 0, 0.88);
-$text-secondary: rgba(0, 0, 0, 0.65);
-$text-tertiary: rgba(0, 0, 0, 0.45);
+// Typography
+$font-primary: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-bold: 'Satoshi Bold', sans-serif;
 
-$font-satoshi-bold: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-$font-satoshi-regular: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+// Colors
+$color-text-primary: rgba(0, 0, 0, 0.88);
+$color-text-secondary: rgba(0, 0, 0, 0.65);
+$color-text-placeholder: rgba(0, 0, 0, 0.45);
+$color-border: #dadadd;
+$color-bg-light: #f7f7f8;
+$color-success: #389e0d;
+$color-dark: #28282b;
+$color-white: #ffffff;
 
-// Responsive breakpoints
-$xs: 0;
-$sm: 576px;
-$md: 768px;
-$lg: 992px;
-$xl: 1200px;
-$xxl: 1400px;
+// Spacing
+$spacing-xs: 0.5rem;    // 8px
+$spacing-sm: 1rem;      // 16px
+$spacing-md: 1.5rem;    // 24px
+$spacing-lg: 2rem;      // 32px
+$spacing-xl: 3rem;      // 48px
 
-// Spacing scale
-$space-xs: 4px;
-$space-sm: 8px;
-$space-md: 16px;
-$space-lg: 24px;
-$space-xl: 32px;
-$space-xxl: 48px;
+// Breakpoints (Bootstrap-compatible)
+$breakpoint-xs: 0;
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-xxl: 1400px;
 
-// Border radius
-$radius-sm: 4px;
-$radius-md: 6px;
-$radius-lg: 8px;
-
-// Shadows
-$shadow-sm: 0px 2px 8px rgba(0, 0, 0, 0.06);
-$shadow-md: 0px 6px 16px rgba(0, 0, 0, 0.08), 0px 3px 6px rgba(0, 0, 0, 0.12), 0px 9px 28px 8px rgba(0, 0, 0, 0.05);
-
-// ============================================================================
-// Mixins
-// ============================================================================
-
+// Mixins for responsive design
 @mixin respond-to($breakpoint) {
-  @if $breakpoint == 'sm' {
-    @media (min-width: $sm) {
-      @content;
-    }
-  } @else if $breakpoint == 'md' {
-    @media (min-width: $md) {
-      @content;
-    }
-  } @else if $breakpoint == 'lg' {
-    @media (min-width: $lg) {
-      @content;
-    }
-  } @else if $breakpoint == 'xl' {
-    @media (min-width: $xl) {
-      @content;
-    }
-  } @else if $breakpoint == 'xxl' {
-    @media (min-width: $xxl) {
-      @content;
-    }
+  @if $breakpoint == xs {
+    @media (min-width: $breakpoint-xs) { @content; }
+  } @else if $breakpoint == sm {
+    @media (min-width: $breakpoint-sm) { @content; }
+  } @else if $breakpoint == md {
+    @media (min-width: $breakpoint-md) { @content; }
+  } @else if $breakpoint == lg {
+    @media (min-width: $breakpoint-lg) { @content; }
+  } @else if $breakpoint == xl {
+    @media (min-width: $breakpoint-xl) { @content; }
+  } @else if $breakpoint == xxl {
+    @media (min-width: $breakpoint-xxl) { @content; }
   }
 }
 
-@mixin text-truncate($lines: 1) {
-  @if $lines == 1 {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  } @else {
-    display: -webkit-box;
-    -webkit-line-clamp: $lines;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-}
-
-@mixin flex-center($direction: row, $gap: 0) {
-  display: flex;
-  flex-direction: $direction;
-  align-items: center;
-  justify-content: center;
-  @if $gap > 0 {
-    gap: $gap;
-  }
-}
-
-@mixin button-base($bg-color, $text-color, $hover-bg) {
-  background-color: $bg-color;
-  color: $text-color;
-  border: none;
-  border-radius: $radius-lg;
-  padding: $space-md $space-md;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+.share-meeting-container {
+  width: 100%;
+  background: $color-white;
+  position: relative;
   
-  &:hover:not(:disabled) {
-    background-color: $hover-bg;
-    transform: translateY(-2px);
-    box-shadow: $shadow-md;
+  // Empty State
+  .empty-state {
+    width: 100%;    
+    
+    &-card {
+      background: $color-bg-light;
+      border-radius: 0.5rem;
+      padding: $spacing-md;
+      
+
+    }
+    
+    &-content {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-md;
+      align-items: flex-start;
+      
+      @include respond-to(md) {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+    
+    &-text {
+      flex: 1;
+      
+      .title {
+        font-family: $font-bold;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: $color-text-primary;
+        margin: 0 0 $spacing-xs 0;
+        
+        @include respond-to(md) {
+          font-size: 1.125rem;
+        }
+      }
+      
+      .subtitle {
+        font-family: $font-primary;
+        font-size: 0.875rem;
+        line-height: 1.57;
+        color: $color-text-secondary;
+        margin: 0;
+      }
+    }
   }
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-}
-
-// ============================================================================
-// Container Styles
-// ============================================================================
-
-.meeting-documents-container {
-  width: 100%;
-  min-height: 100%;
-  background-color: #ffffff;
-  border-radius: $radius-lg;
-  overflow: hidden;
   
-  @include respond-to('md') {
-    padding: 0;
+  // Shared State
+  .shared-state {
+    width: 100%;
+    padding-bottom: $spacing-md;
+    
+    @include respond-to(sm) {
+      padding-bottom: $spacing-lg $spacing-md;
+    }
   }
-}
-
-// ============================================================================
-// Empty State Styles
-// ============================================================================
-
-.empty-state-wrapper {
-  @include flex-center(column, $space-lg);
-  width: 100%;
-  min-height: 100%;
-  padding: $space-lg;
-  background: linear-gradient(135deg, #ffffff 0%, $light-bg 100%);
-
-  @include respond-to('md') {
-    padding: $space-xxl;
+  
+  .shared-card {
+    border: 1px solid #d9d9d9;
+    border-radius: 0.5rem;
+    padding: $spacing-md;
+    
+    @include respond-to(sm) {
+      padding: $spacing-lg;
+    }
   }
-
-  @include respond-to('lg') {
-    padding: $space-xxl;
+  
+  .shared-header {
+    .header-text {
+      .title {
+        font-family: $font-bold;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: $color-text-primary;
+        margin: 0 0 $spacing-xs 0;
+        
+        @include respond-to(md) {
+          font-size: 1.125rem;
+        }
+      }
+      
+      .subtitle {
+        font-family: $font-primary;
+        font-size: 0.875rem;
+        line-height: 1.57;
+        color: $color-text-secondary;
+        margin: 0;
+      }
+    }
   }
-}
-
-.empty-state-card {
-  background-color: $light-bg;
-  border-radius: $radius-lg;
-  border: 1px solid $border-color;
-  padding: $space-lg;
-  width: 100%;
-  max-width: 800px;
-  box-shadow: $shadow-sm;
-
-  @include respond-to('sm') {
-    padding: $space-xl;
+  
+  .divider {
+    height: 1px;
+    background: $color-border;
+    margin: $spacing-md 0;
   }
-
-  @include respond-to('md') {
-    padding: $space-xxl;
-    @include flex-center(row, $space-xxl);
-    justify-content: space-between;
+  
+  // Recipients Table
+  .recipients-table {
+    width: 100%;
+    overflow-x: auto;
   }
-}
-
-.empty-state-content {
-  flex: 1;
-  margin-bottom: $space-lg;
-
-  @include respond-to('md') {
+  
+  .table-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-sm;
+    background: $color-bg-light;
+    padding: $spacing-sm;
+    border-radius: 0.375rem;
     margin-bottom: 0;
-  }
-}
-
-.empty-state-title {
-  font-family: $font-satoshi-bold;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 24px;
-  color: $text-primary;
-  margin: 0 0 $space-sm 0;
-  letter-spacing: -0.3px;
-
-  @include respond-to('md') {
-    font-size: 18px;
-    line-height: 26px;
-  }
-
-  @include respond-to('lg') {
-    font-size: 20px;
-  }
-}
-
-.empty-state-description {
-  font-family: $font-satoshi-regular;
-  font-size: 14px;
-  line-height: 22px;
-  color: $text-secondary;
-  margin: 0;
-
-  @include respond-to('md') {
-    font-size: 15px;
-    line-height: 24px;
-  }
-}
-
-// ============================================================================
-// Recipients Section Styles
-// ============================================================================
-
-.recipients-section {
-  width: 100%;
-  padding: $space-lg;
-
-  @include respond-to('sm') {
-    padding: $space-xl;
-  }
-
-  @include respond-to('md') {
-    padding: $space-xxl;
-  }
-}
-
-.recipients-header {
-  margin-bottom: $space-xxl;
-  animation: slideDown 0.4s ease-out;
-
-  @include respond-to('md') {
-    margin-bottom: $space-xxl;
-  }
-}
-
-.recipients-title {
-  font-family: $font-satoshi-bold;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 24px;
-  color: $text-primary;
-  margin: 0 0 $space-sm 0;
-
-  @include respond-to('md') {
-    font-size: 18px;
-    line-height: 26px;
-  }
-}
-
-.recipients-subtitle {
-  font-family: $font-satoshi-regular;
-  font-size: 14px;
-  line-height: 22px;
-  color: $text-secondary;
-  margin: 0;
-
-  @include respond-to('md') {
-    font-size: 15px;
-  }
-}
-
-// ============================================================================
-// Table Styles
-// ============================================================================
-
-.recipients-table-wrapper {
-  margin-bottom: $space-xxl;
-  border-radius: $radius-lg;
-  border: 1px solid $border-color;
-  overflow: hidden;
-  box-shadow: $shadow-sm;
-  animation: fadeIn 0.3s ease-out;
-
-  @include respond-to('md') {
-    margin-bottom: $space-xxl;
-  }
-}
-
-.recipients-table {
-  margin-bottom: 0;
-  
-  thead {
-    background-color: $light-bg;
-    border-bottom: 2px solid $border-color;
-
-    th {
-      font-family: $font-satoshi-bold;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 20px;
-      color: $text-primary;
+    
+    @include respond-to(md) {
+      padding: $spacing-sm $spacing-md;
+    }
+    
+    .header-cell {
+      font-family: $font-bold;
+      font-size: 0.75rem;
+      line-height: 1.57;
+      color: $color-text-primary;
       text-transform: capitalize;
-      padding: $space-md;
-      letter-spacing: 0.5px;
-      white-space: nowrap;
-
-      @include respond-to('md') {
-        padding: $space-md $space-lg;
-        font-size: 13px;
+      
+      @include respond-to(md) {
+        font-size: 0.875rem;
       }
     }
   }
-
-  tbody {
-    tr {
-      transition: background-color 0.2s ease, box-shadow 0.2s ease;
-      border-bottom: 1px solid $border-color;
-
-      &:hover {
-        background-color: rgba($primary-dark, 0.02);
+  
+  .table-body {
+    .table-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: $spacing-sm;
+      padding: $spacing-sm;
+      border-bottom: 1px solid $color-border;
+      
+      @include respond-to(md) {
+        padding: $spacing-sm $spacing-md;
       }
-
+      
       &:last-child {
         border-bottom: none;
       }
-
-      td {
-        font-family: $font-satoshi-regular;
-        font-size: 14px;
-        line-height: 22px;
-        color: $text-primary;
-        padding: $space-md;
-        vertical-align: middle;
-
-        @include respond-to('md') {
-          padding: $space-lg;
+      
+      .table-cell {
+        font-family: $font-primary;
+        font-size: 0.75rem;
+        line-height: 1.57;
+        color: $color-text-primary;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        
+        @include respond-to(md) {
+          font-size: 0.875rem;
         }
       }
     }
   }
-}
-
-.col-recipient-name,
-.col-contact-details,
-.col-sharing-method {
-  min-width: 150px;
-
-  @include respond-to('md') {
-    min-width: 200px;
-  }
-}
-
-.col-action {
-  text-align: center;
-  min-width: 100px;
-}
-
-.recipient-name-text {
-  @include text-truncate(2);
-  display: block;
-  max-width: 200px;
-
-  @include respond-to('md') {
-    max-width: 250px;
-  }
-}
-
-.recipient-contact {
-  @include text-truncate(1);
-  display: block;
-}
-
-.recipient-row {
-  &:nth-child(even) {
-    background-color: rgba(#f7f7f8, 0.5);
-  }
-}
-
-// ============================================================================
-// Badge Styles
-// ============================================================================
-
-.badge {
-  display: inline-block;
-  padding: $space-xs $space-sm;
-  border-radius: $radius-md;
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-
-  &.badge-info {
-    background-color: rgba($info-color, 0.1);
-    color: $info-color;
-  }
-
-  &.badge-warning {
-    background-color: rgba($warning-color, 0.1);
-    color: $warning-color;
-  }
-}
-
-// ============================================================================
-// Button Styles
-// ============================================================================
-
-.btn {
-  font-family: $font-satoshi-regular;
-  font-weight: 600;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-  &:focus-visible {
-    outline: 2px solid rgba($primary-dark, 0.5);
-    outline-offset: 2px;
-  }
-}
-
-.btn-share-primary {
-  @include button-base($primary-dark, #ffffff, darken($primary-dark, 10%));
-  @include flex-center(row, $space-sm);
-  padding: $space-md $space-lg;
-  height: 46px;
-  width: 100%;
-  font-size: 14px;
-  box-shadow: $shadow-md;
-
-  @include respond-to('md') {
-    width: auto;
-    min-width: 210px;
-  }
-
-  .btn-icon {
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
-  }
-
-  .btn-text {
-    white-space: nowrap;
-  }
-}
-
-.btn-share-secondary {
-  @include button-base($success-color, #ffffff, darken($success-color, 10%));
-  @include flex-center(row, $space-sm);
-  padding: $space-md $space-lg;
-  height: 46px;
-  width: 100%;
-  font-size: 14px;
-  box-shadow: $shadow-md;
-
-  @include respond-to('md') {
-    width: auto;
-    min-width: 210px;
-  }
-
-  .btn-icon {
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
-  }
-
-  .btn-text {
-    white-space: nowrap;
-  }
-}
-
-.btn-outline-secondary {
-  &:hover:not(:disabled) {
-    background-color: #f0f0f0;
-    border-color: #d0d0d0;
-  }
-}
-
-.btn-outline-danger {
-  border-color: $danger-color;
-  color: $danger-color;
-
-  &:hover:not(:disabled) {
-    background-color: rgba($danger-color, 0.1);
-    border-color: darken($danger-color, 10%);
-    color: darken($danger-color, 10%);
-  }
-}
-
-.btn-sm {
-  padding: $space-xs $space-sm;
-  font-size: 12px;
-  height: auto;
-  min-height: 28px;
-}
-
-// ============================================================================
-// Add Recipient Section
-// ============================================================================
-
-.add-recipient-section {
-  @include flex-center(row, $space-md);
-  padding-top: $space-lg;
-  margin-top: $space-lg;
-  border-top: 1px solid $border-color;
-  animation: slideUp 0.3s ease-out;
-
-  @include respond-to('md') {
-    justify-content: flex-start;
-  }
-}
-
-// ============================================================================
-// Modal Styles
-// ============================================================================
-
-.modal-header {
-  padding: $space-lg;
-  background-color: #ffffff;
-  border-bottom: 1px solid $border-color;
-
-  @include respond-to('md') {
-    padding: $space-xl;
-  }
-}
-
-.modal-title {
-  font-family: $font-satoshi-bold;
-  font-size: 16px;
-  font-weight: 700;
-  color: $text-primary;
-  margin: 0;
-
-  @include respond-to('md') {
-    font-size: 18px;
-  }
-}
-
-.modal-body {
-  padding: $space-lg;
-  background-color: #ffffff;
-
-  @include respond-to('md') {
-    padding: $space-xl;
-  }
-}
-
-.modal-description {
-  font-family: $font-satoshi-regular;
-  font-size: 14px;
-  line-height: 22px;
-  color: $text-secondary;
-  margin: 0 0 $space-lg 0;
-
-  @include respond-to('md') {
-    margin-bottom: $space-xl;
-  }
-}
-
-.modal-footer {
-  padding: $space-lg;
-  background-color: #f9f9f9;
-  border-top: 1px solid $border-color;
-  @include flex-center(row, $space-md);
-  justify-content: flex-end;
-
-  @include respond-to('md') {
-    padding: $space-xl;
-    gap: $space-lg;
-  }
-
+  
+  // Buttons
   .btn {
-    min-width: 100px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-xs;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: 0.5rem;
+    font-family: $font-primary;
+    font-size: 0.875rem;
+    line-height: 1.57;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
     white-space: nowrap;
-
-    @include respond-to('md') {
-      min-width: auto;
+    min-height: 2.875rem;
+    
+    @include respond-to(sm) {
+      padding: $spacing-xs $spacing-md;
+    }
+    
+    svg {
+      flex-shrink: 0;
+    }
+    
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+    
+    &-share {
+      background: $color-dark;
+      color: $color-white;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08),
+                  0 3px 6px -4px rgba(0, 0, 0, 0.12),
+                  0 9px 28px 8px rgba(0, 0, 0, 0.05);
+      width: 100%;
+      
+      @include respond-to(sm) {
+        width: auto;
+        min-width: 13.125rem;
+      }
+    }
+    
+    &-add {
+      background: $color-success;
+      color: $color-white;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08),
+                  0 3px 6px -4px rgba(0, 0, 0, 0.12),
+                  0 9px 28px 8px rgba(0, 0, 0, 0.05);
+      width: 100%;
+      
+      @include respond-to(md) {
+        width: auto;
+        min-width: 13.125rem;
+      }
+    }
+    
+    &-cancel {
+      background: transparent;
+      color: $color-text-primary;
+      border: 1px solid $color-text-primary;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08),
+                  0 3px 6px -4px rgba(0, 0, 0, 0.12),
+                  0 9px 28px 8px rgba(0, 0, 0, 0.05);
+      flex: 1;
+      
+      @include respond-to(sm) {
+        flex: 0 0 auto;
+      }
+    }
+    
+    &-share-primary {
+      background: $color-dark;
+      color: $color-white;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08),
+                  0 3px 6px -4px rgba(0, 0, 0, 0.12),
+                  0 9px 28px 8px rgba(0, 0, 0, 0.05);
+      flex: 1;
+      
+      @include respond-to(sm) {
+        flex: 0 0 auto;
+        min-width: 13.125rem;
+      }
     }
   }
-}
-
-// ============================================================================
-// Form Styles
-// ============================================================================
-
-.share-form {
-  width: 100%;
-}
-
-.recipient-form-group {
-  padding-bottom: $space-lg;
-  margin-bottom: $space-lg;
-  border-bottom: 1px solid $border-color;
-  animation: slideDown 0.3s ease-out;
-
-  &:last-of-type {
-    border-bottom: none;
-    margin-bottom: 0;
-    padding-bottom: 0;
+  
+  // Modal
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: $spacing-sm;
+    overflow-y: auto;
+    
+    @include respond-to(sm) {
+      padding: $spacing-md;
+    }
   }
-
-  @include respond-to('md') {
-    padding-bottom: $space-xl;
-    margin-bottom: $space-xl;
+  
+  .modal-content {
+    background: $color-white;
+    border-radius: 0.5rem;
+    width: 100%;
+    max-width: 75rem;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    
+    @include respond-to(sm) {
+      max-height: 85vh;
+    }
   }
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: $space-lg;
-  margin-bottom: $space-lg;
-
-  @include respond-to('md') {
-    grid-template-columns: 1fr 1fr;
-    gap: $space-xl;
+  
+  .modal-header {
+    padding: $spacing-md;
+    border-bottom: 1px solid $color-border;
+    
+    @include respond-to(sm) {
+      padding: $spacing-lg;
+    }
+    
+    .modal-title {
+      font-family: $font-bold;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: $color-text-primary;
+      margin: 0 0 $spacing-xs 0;
+      
+      @include respond-to(md) {
+        font-size: 1.125rem;
+      }
+    }
+    
+    .modal-subtitle {
+      font-family: $font-primary;
+      font-size: 0.875rem;
+      line-height: 1.57;
+      color: $color-text-secondary;
+      margin: 0;
+    }
   }
-
-  @include respond-to('lg') {
-    grid-template-columns: 1fr 1fr;
+  
+  .modal-body {
+    padding: $spacing-md;
+    
+    @include respond-to(sm) {
+      padding: $spacing-lg;
+    }
   }
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: $space-sm;
-
-  @include respond-to('md') {
-    gap: $space-md;
+  
+  .recipients-form {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    
+    @include respond-to(md) {
+      gap: $spacing-md;
+    }
   }
-}
-
-.form-label {
-  font-family: $font-satoshi-bold;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: capitalize;
-  line-height: 20px;
-  color: $text-primary;
-  margin: 0;
-  letter-spacing: 0.3px;
-
-  @include respond-to('md') {
-    font-size: 13px;
+  
+  .recipient-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-md;
+    
+    @include respond-to(sm) {
+      grid-template-columns: 1fr 1fr;
+    }
+    
+    @include respond-to(lg) {
+      grid-template-columns: 1fr 210px 1fr;
+    }
   }
-}
-
-.form-control,
-.form-select {
-  font-family: $font-satoshi-regular;
-  font-size: 14px;
-  line-height: 22px;
-  padding: $space-md $space-md;
-  border: 1px solid $border-color;
-  border-radius: $radius-lg;
-  background-color: #ffffff;
-  color: $text-primary;
-  transition: all 0.3s ease;
-
-  @include respond-to('md') {
-    padding: $space-md $space-md;
-    font-size: 15px;
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+    
+    &-name {
+      @include respond-to(sm) {
+        grid-column: 1 / -1;
+      }
+      
+      @include respond-to(lg) {
+        grid-column: 1;
+      }
+    }
+    
+    &-via {
+      width: 100%;
+      
+      @include respond-to(lg) {
+        width: 210px;
+      }
+    }
   }
-
-  &::placeholder {
-    color: $text-tertiary;
+  
+  .form-label {
+    font-family: $font-bold;
+    font-size: 0.75rem;
+    line-height: 1.67;
+    color: $color-text-primary;
+    text-transform: capitalize;
   }
-
-  &:focus {
-    border-color: $primary-dark;
-    box-shadow: 0 0 0 3px rgba($primary-dark, 0.1);
-    outline: none;
-  }
-
-  &.is-invalid {
-    border-color: $danger-color;
-    background-image: none;
-
+  
+  .form-input,
+  .form-select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid $color-border;
+    border-radius: 0.5rem;
+    font-family: $font-primary;
+    font-size: 0.875rem;
+    line-height: 1.57;
+    color: $color-text-primary;
+    transition: all 0.2s ease;
+    
+    &::placeholder {
+      color: $color-text-placeholder;
+    }
+    
     &:focus {
-      border-color: $danger-color;
-      box-shadow: 0 0 0 3px rgba($danger-color, 0.1);
+      outline: none;
+      border-color: $color-dark;
+      box-shadow: 0 0 0 2px rgba(40, 40, 43, 0.1);
     }
   }
-}
-
-.invalid-feedback {
-  font-family: $font-satoshi-regular;
-  font-size: 12px;
-  color: $danger-color;
-  margin-top: $space-xs;
-
-  @include respond-to('md') {
-    font-size: 13px;
-  }
-
-  small {
-    display: block;
-    margin-top: $space-xs;
-
-    &:first-child {
-      margin-top: 0;
+  
+  .select-wrapper {
+    position: relative;
+    
+    .form-select {
+      appearance: none;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+    
+    .select-arrow {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: $color-text-primary;
+      opacity: 0.88;
     }
   }
-}
-
-// ============================================================================
-// Responsive Adjustments
-// ============================================================================
-
-@include respond-to('sm') {
-  .col-recipient-name,
-  .col-contact-details {
-    min-width: 180px;
+  
+  .modal-footer {
+    padding: $spacing-md;
+    border-top: 1px solid $color-border;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+    
+    @include respond-to(sm) {
+      padding: $spacing-lg;
+    }
+    
+    @include respond-to(md) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
   }
-}
-
-@include respond-to('lg') {
-  .recipients-table-wrapper {
-    margin-bottom: $space-xxl;
-  }
-
-  .recipients-section {
-    padding: $space-xxl;
-  }
-}
-
-// ============================================================================
-// Animations
-// ============================================================================
-
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-// ============================================================================
-// Utility Classes
-// ============================================================================
-
-.d-block {
-  display: block;
-}
-
-.me-2 {
-  margin-right: $space-sm;
-}
-
-.mt-3 {
-  margin-top: $space-lg;
-}
-
-.w-100 {
-  width: 100%;
-}
-
-.spinner-border {
-  display: inline-block;
-
-  &.spinner-border-sm {
-    width: 1rem;
-    height: 1rem;
-    border-width: 0.15em;
+  
+  .modal-actions {
+    display: flex;
+    gap: $spacing-md;
+    width: 100%;
+    
+    @include respond-to(md) {
+      width: auto;
+    }
   }
 }
